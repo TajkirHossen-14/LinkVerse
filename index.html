@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkVerse — Turn any link into every shape it needs to be</title>
+<meta name="description" content="LinkVerse is a free, no-sign-up tool that shortens any link and instantly turns it into a customizable QR code or barcode. Export PNG, SVG and PDF. History stays in your browser.">
+<meta name="theme-color" content="#3654FF">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+
+<script>
+  // Theme must be applied before first paint to avoid a flash of the wrong mode.
+  (function () {
+    try {
+      var saved = localStorage.getItem('linkverse.theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+    } catch (e) { /* storage blocked — stay on light */ }
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#hero-section">Skip to content</a>
+
+<!-- ======================= NAVBAR ======================= -->
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a class="brand" href="#hero-section" aria-label="LinkVerse home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34" focusable="false">
+          <defs>
+            <linearGradient id="lv-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4B6BFF"/>
+              <stop offset="100%" stop-color="#2438D6"/>
+            </linearGradient>
+          </defs>
+          <rect width="40" height="40" rx="11" fill="url(#lv-grad)"/>
+          <g fill="none" stroke="#FFFFFF" stroke-width="2.6">
+            <rect x="6" y="6" width="11" height="11" rx="3.5"/>
+            <rect x="6" y="23" width="11" height="11" rx="3.5"/>
+          </g>
+          <rect class="lv-amber-eye" x="23" y="6" width="11" height="11" rx="3.5" fill="none" stroke="#FFB020" stroke-width="2.6"/>
+          <rect x="9.7" y="9.7" width="3.6" height="3.6" rx="1.2" fill="#FFFFFF"/>
+          <rect class="lv-amber-dot" x="26.7" y="9.7" width="3.6" height="3.6" rx="1.2" fill="#FFB020"/>
+          <rect x="9.7" y="26.7" width="3.6" height="3.6" rx="1.2" fill="#FFFFFF"/>
+          <g fill="#FFFFFF">
+            <rect x="23" y="24" width="2.2" height="10" rx="1.1"/>
+            <rect x="26.6" y="24" width="1.3" height="10" rx="0.65"/>
+            <rect x="29.4" y="24" width="2.6" height="10" rx="1.3"/>
+            <rect x="33.2" y="24" width="1.3" height="10" rx="0.65"/>
+          </g>
+        </svg>
+      </span>
+      <span class="brand-word">Link<span class="brand-word-accent">Verse</span></span>
+    </a>
+
+    <nav class="nav-links" id="nav-links" aria-label="Primary">
+      <a href="#workspace-section" data-tab-link="shortener">Shortener</a>
+      <a href="#workspace-section" data-tab-link="qr">QR Code</a>
+      <a href="#workspace-section" data-tab-link="barcode">Barcode</a>
+      <a href="#faq-section">FAQ</a>
+      <div class="nav-mobile-actions">
+        <div class="nav-mobile-icons" id="nav-mobile-icons"></div>
+        <a class="btn btn-primary btn-sm" href="#hero-input" data-focus-hero>Get Started</a>
+      </div>
+    </nav>
+
+    <div class="nav-actions" id="nav-actions">
+      <a class="icon-btn" id="gh-nav" href="https://github.com/TajkirHossen-14/LinkVerse" target="_blank" rel="noopener" aria-label="LinkVerse on GitHub">
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+      </a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <i class="fa-solid fa-moon" aria-hidden="true" id="theme-icon"></i>
+      </button>
+      <a class="btn btn-primary btn-sm nav-cta" href="#hero-input" data-focus-hero>Get Started</a>
+      <button class="icon-btn hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ======================= HERO ======================= -->
+  <section class="hero" id="hero-section">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <p class="eyebrow"><span class="dot"></span>Free · No sign-up</p>
+      <h1 class="hero-title">Turn any link into <em>every shape</em> it needs to be.</h1>
+      <p class="hero-sub">Shorten, generate QR codes, and create barcodes — all from one link, in seconds.</p>
+
+      <form class="hero-form" id="hero-form" autocomplete="off">
+        <label class="sr-only" for="hero-input">Paste your link</label>
+        <div class="field-wrap">
+          <i class="fa-solid fa-link field-icon" aria-hidden="true"></i>
+          <input class="field mono" type="text" id="hero-input" name="url" placeholder="Paste your link…" spellcheck="false" inputmode="url">
+        </div>
+        <button class="btn btn-primary btn-lg" type="submit" id="hero-submit">Shorten it <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="hero-note" id="hero-note" role="status" aria-live="polite">Nothing is stored on a server — your history lives in this browser only.</p>
+
+      <!-- Signature "Unfold" animation: one link, every shape -->
+      <div class="unfold" id="unfold" aria-hidden="true">
+        <div class="unfold-track">
+          <figure class="uf-stage" data-stage="0">
+            <div class="uf-box uf-long"><span class="mono uf-longtext">https://linkverse.example.com/articles/2026/the-long-and-winding-url?ref=share&amp;utm=hero</span></div>
+            <figcaption>Long URL</figcaption>
+          </figure>
+          <span class="uf-arrow">→</span>
+          <figure class="uf-stage" data-stage="1">
+            <div class="uf-box uf-short"><span class="mono">lnkv.rs/9f2Kq</span></div>
+            <figcaption>Short link</figcaption>
+          </figure>
+          <span class="uf-arrow">→</span>
+          <figure class="uf-stage" data-stage="2">
+            <div class="uf-box uf-qr"><div class="qr-mini" id="qr-mini"></div></div>
+            <figcaption>QR code</figcaption>
+          </figure>
+          <span class="uf-arrow">→</span>
+          <figure class="uf-stage" data-stage="3">
+            <div class="uf-box uf-bars"><div class="bars-mini" id="bars-mini"></div></div>
+            <figcaption>Barcode</figcaption>
+          </figure>
+        </div>
+        <div class="scanline"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" role="presentation"></div>
+
+  <!-- ======================= TOOL WORKSPACE ======================= -->
+  <section class="workspace" id="workspace-section">
+    <div class="container">
+      <header class="section-head">
+        <h2 class="section-title">The workspace</h2>
+        <p class="section-sub">Three tools, one link. Everything runs in your browser.</p>
+      </header>
+
+      <div class="tabs" role="tablist" aria-label="LinkVerse tools">
+        <button class="tab is-active" role="tab" id="tab-shortener" aria-selected="true" aria-controls="panel-shortener" data-tab="shortener" type="button">
+          <i class="fa-solid fa-scissors" aria-hidden="true"></i> Shortener
+        </button>
+        <button class="tab" role="tab" id="tab-qr" aria-selected="false" aria-controls="panel-qr" data-tab="qr" type="button" tabindex="-1">
+          <i class="fa-solid fa-qrcode" aria-hidden="true"></i> QR Code
+        </button>
+        <button class="tab" role="tab" id="tab-barcode" aria-selected="false" aria-controls="panel-barcode" data-tab="barcode" type="button" tabindex="-1">
+          <i class="fa-solid fa-barcode" aria-hidden="true"></i> Barcode
+        </button>
+      </div>
+
+      <!-- ---------- Shortener panel ---------- -->
+      <div class="panel is-active" id="panel-shortener" role="tabpanel" aria-labelledby="tab-shortener" tabindex="0">
+        <div class="panel-grid panel-grid-short">
+          <div class="pane pane-controls">
+            <h3 class="pane-title">Shorten a link</h3>
+            <div class="control">
+              <label for="short-url">Destination URL</label>
+              <input class="field mono" type="text" id="short-url" placeholder="https://example.com/very/long/path" spellcheck="false" inputmode="url">
+            </div>
+            <div class="control">
+              <label for="short-alias">Custom alias <span class="muted">(optional · is.gd)</span></label>
+              <div class="alias-row">
+                <span class="alias-prefix mono">is.gd/</span>
+                <input class="field mono" type="text" id="short-alias" placeholder="my-link" spellcheck="false" maxlength="30">
+              </div>
+              <p class="hint">5–30 characters, letters, numbers and underscores.</p>
+            </div>
+            <button class="btn btn-primary btn-block" type="button" id="short-go">
+              <i class="fa-solid fa-scissors" aria-hidden="true"></i> Shorten it
+            </button>
+            <p class="tool-msg" id="short-msg" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="pane pane-preview">
+            <h3 class="pane-title">Result</h3>
+            <div class="result-empty" id="short-empty">
+              <i class="fa-solid fa-link" aria-hidden="true"></i>
+              <p>Your short link will appear here.</p>
+            </div>
+            <div class="result-box" id="short-result" hidden>
+              <p class="result-label">Short link <span class="badge" id="short-service">TinyURL</span></p>
+              <div class="result-link">
+                <a class="mono" id="short-link" href="#" target="_blank" rel="noopener">—</a>
+                <button class="icon-btn" type="button" id="short-copy" aria-label="Copy short link"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
+              </div>
+              <p class="result-label">Destination</p>
+              <p class="mono result-dest" id="short-dest">—</p>
+              <div class="quick-actions">
+                <button class="btn btn-ghost" type="button" id="short-to-qr"><i class="fa-solid fa-qrcode" aria-hidden="true"></i> Generate QR</button>
+                <button class="btn btn-ghost" type="button" id="short-to-bar"><i class="fa-solid fa-barcode" aria-hidden="true"></i> Generate Barcode</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---------- QR panel ---------- -->
+      <div class="panel" id="panel-qr" role="tabpanel" aria-labelledby="tab-qr" tabindex="0" hidden>
+        <div class="panel-grid">
+          <div class="pane pane-controls">
+            <h3 class="pane-title">QR code</h3>
+            <div class="control">
+              <label for="qr-data">Link or text</label>
+              <input class="field mono" type="text" id="qr-data" value="https://linkverse.app" spellcheck="false">
+            </div>
+            <div class="control-row">
+              <div class="control">
+                <label for="qr-fg">Foreground</label>
+                <input class="color" type="color" id="qr-fg" value="#14161C">
+              </div>
+              <div class="control">
+                <label for="qr-bg">Background</label>
+                <input class="color" type="color" id="qr-bg" value="#FFFFFF">
+              </div>
+              <div class="control">
+                <label for="qr-corner">Corners</label>
+                <input class="color" type="color" id="qr-corner" value="#3654FF">
+              </div>
+            </div>
+            <div class="control-row">
+              <div class="control">
+                <label for="qr-dot-style">Module style</label>
+                <select class="field" id="qr-dot-style">
+                  <option value="square">Square</option>
+                  <option value="rounded" selected>Rounded</option>
+                  <option value="dots">Dots</option>
+                  <option value="classy">Classy</option>
+                  <option value="extra-rounded">Extra rounded</option>
+                </select>
+              </div>
+              <div class="control">
+                <label for="qr-ecc">Error correction</label>
+                <select class="field" id="qr-ecc">
+                  <option value="L">L — 7%</option>
+                  <option value="M">M — 15%</option>
+                  <option value="Q" selected>Q — 25%</option>
+                  <option value="H">H — 30% (logo safe)</option>
+                </select>
+              </div>
+            </div>
+            <div class="control">
+              <label for="qr-size">Size <span class="mono muted" id="qr-size-out">320 px</span></label>
+              <input class="range" type="range" id="qr-size" min="160" max="1024" step="16" value="320">
+            </div>
+            <div class="control">
+              <label for="qr-logo">Center logo <span class="muted">(optional)</span></label>
+              <div class="file-row">
+                <input type="file" id="qr-logo" accept="image/*" class="file-input">
+                <label class="btn btn-ghost btn-block" for="qr-logo"><i class="fa-solid fa-image" aria-hidden="true"></i> Upload logo</label>
+                <button class="btn btn-ghost btn-sm" type="button" id="qr-logo-clear" hidden>Remove</button>
+              </div>
+            </div>
+            <p class="tool-msg" id="qr-msg" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="pane pane-preview">
+            <h3 class="pane-title">Preview</h3>
+            <div class="preview-stage">
+              <div class="qr-canvas-holder" id="qr-holder"></div>
+            </div>
+            <div class="export-row">
+              <button class="btn btn-primary" type="button" data-qr-export="png"><i class="fa-solid fa-download" aria-hidden="true"></i> PNG</button>
+              <button class="btn btn-ghost" type="button" data-qr-export="svg">SVG</button>
+              <button class="btn btn-ghost" type="button" data-qr-export="pdf">PDF</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---------- Barcode panel ---------- -->
+      <div class="panel" id="panel-barcode" role="tabpanel" aria-labelledby="tab-barcode" tabindex="0" hidden>
+        <div class="panel-grid">
+          <div class="pane pane-controls">
+            <h3 class="pane-title">Barcode</h3>
+            <div class="control">
+              <label for="bar-format">Format</label>
+              <select class="field" id="bar-format">
+                <option value="CODE128" selected>Code128 — any text</option>
+                <option value="CODE39">Code39 — A–Z, 0–9</option>
+                <option value="EAN13">EAN-13 — 12–13 digits</option>
+                <option value="EAN8">EAN-8 — 7–8 digits</option>
+                <option value="UPC">UPC-A — 11–12 digits</option>
+                <option value="ITF">ITF — even digit count</option>
+                <option value="codabar">Codabar — A1234B</option>
+              </select>
+              <p class="hint" id="bar-hint">Code128 encodes any ASCII text, including full URLs.</p>
+            </div>
+            <div class="control">
+              <label for="bar-data">Value</label>
+              <input class="field mono" type="text" id="bar-data" value="LINKVERSE-2026" spellcheck="false">
+            </div>
+            <div class="control-row">
+              <div class="control">
+                <label for="bar-fg">Bars</label>
+                <input class="color" type="color" id="bar-fg" value="#14161C">
+              </div>
+              <div class="control">
+                <label for="bar-bg">Background</label>
+                <input class="color" type="color" id="bar-bg" value="#FFFFFF">
+              </div>
+            </div>
+            <div class="control-row">
+              <div class="control">
+                <label for="bar-width">Bar width <span class="mono muted" id="bar-width-out">2</span></label>
+                <input class="range" type="range" id="bar-width" min="1" max="5" step="0.5" value="2">
+              </div>
+              <div class="control">
+                <label for="bar-height">Height <span class="mono muted" id="bar-height-out">100</span></label>
+                <input class="range" type="range" id="bar-height" min="40" max="220" step="10" value="100">
+              </div>
+            </div>
+            <div class="control control-check">
+              <input type="checkbox" id="bar-text" checked>
+              <label for="bar-text">Show value under the bars</label>
+            </div>
+            <p class="tool-msg" id="bar-msg" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="pane pane-preview">
+            <h3 class="pane-title">Preview</h3>
+            <div class="preview-stage">
+              <div class="bar-holder" id="bar-holder">
+                <svg id="bar-svg" role="img" aria-label="Barcode preview"></svg>
+              </div>
+            </div>
+            <div class="export-row">
+              <button class="btn btn-primary" type="button" data-bar-export="png"><i class="fa-solid fa-download" aria-hidden="true"></i> PNG</button>
+              <button class="btn btn-ghost" type="button" data-bar-export="svg">SVG</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---------- History strip ---------- -->
+      <section class="history" id="history-section" aria-label="Recent generations">
+        <div class="history-head">
+          <h3><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Recent</h3>
+          <div class="history-tools">
+            <button class="btn btn-ghost btn-sm" type="button" id="batch-toggle" aria-expanded="false" aria-controls="batch-panel">
+              <i class="fa-solid fa-layer-group" aria-hidden="true"></i> Batch mode
+            </button>
+            <button class="btn btn-ghost btn-sm" type="button" id="history-clear">Clear</button>
+          </div>
+        </div>
+        <ul class="history-list" id="history-list">
+          <li class="history-empty">Nothing yet — shorten a link or generate a code and it will show up here.</li>
+        </ul>
+
+        <div class="batch" id="batch-panel" hidden>
+          <h4>Batch generation</h4>
+          <p class="hint">One link per line (up to 25). Everything runs locally except shortening, which uses the public shortener APIs.</p>
+          <label class="sr-only" for="batch-input">Links, one per line</label>
+          <textarea class="field mono" id="batch-input" rows="5" spellcheck="false" placeholder="https://example.com/one&#10;https://example.com/two&#10;https://example.com/three"></textarea>
+          <div class="batch-controls">
+            <div class="control">
+              <label for="batch-mode">Output</label>
+              <select class="field" id="batch-mode">
+                <option value="short">Short links</option>
+                <option value="qr">QR codes (PNG)</option>
+                <option value="barcode">Barcodes (PNG, Code128)</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" type="button" id="batch-run"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Run batch</button>
+            <button class="btn btn-ghost" type="button" id="batch-copy">Copy results</button>
+          </div>
+          <p class="tool-msg" id="batch-msg" role="status" aria-live="polite"></p>
+          <ul class="batch-results" id="batch-results"></ul>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <div class="divider" role="presentation"></div>
+
+  <!-- ======================= HOW IT WORKS ======================= -->
+  <section class="how" id="how-section">
+    <div class="container">
+      <header class="section-head">
+        <h2 class="section-title">How it works</h2>
+        <p class="section-sub">Three steps, no account, no waiting.</p>
+      </header>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num mono">01</span>
+          <h3>Paste your link</h3>
+          <p>Drop any URL into the field — long, messy, full of tracking parameters. It doesn't matter.</p>
+        </li>
+        <li class="step">
+          <span class="step-num mono">02</span>
+          <h3>Get a short, shareable URL instantly</h3>
+          <p>LinkVerse shortens it through TinyURL, with is.gd as a fallback and support for custom aliases.</p>
+        </li>
+        <li class="step">
+          <span class="step-num mono">03</span>
+          <h3>Turn it into a QR code or barcode, styled your way</h3>
+          <p>Pick colors, drop in a logo, choose a format, then export as PNG, SVG or PDF.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ======================= FEATURES ======================= -->
+  <section class="features" id="features-section">
+    <div class="container">
+      <header class="section-head">
+        <h2 class="section-title">Built for the details</h2>
+        <p class="section-sub">Small tool, serious controls.</p>
+      </header>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-icon"><i class="fa-solid fa-palette" aria-hidden="true"></i></span>
+          <h3>Custom QR styling</h3>
+          <p>Colors, module shapes, a center logo and four error-correction levels.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon"><i class="fa-solid fa-barcode" aria-hidden="true"></i></span>
+          <h3>Every major barcode format</h3>
+          <p>Code128, EAN-13, EAN-8, UPC-A, Code39, ITF and Codabar.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+          <h3>Batch generation</h3>
+          <p>Paste a list of links and process them all in one run.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+          <h3>History saved locally</h3>
+          <p>Your recent links and codes stay in <code class="mono">localStorage</code> — nothing leaves your browser.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" role="presentation"></div>
+
+  <!-- ======================= FAQ ======================= -->
+  <section class="faq" id="faq-section">
+    <div class="container container-narrow">
+      <header class="section-head">
+        <h2 class="section-title">Frequently asked</h2>
+        <p class="section-sub">Everything you'd reasonably want to check before pasting a link.</p>
+      </header>
+      <div class="accordion" id="accordion"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="footer" id="footer">
+  <div class="footer-texture" aria-hidden="true"></div>
+  <div class="container footer-inner">
+    <div class="footer-col footer-brand">
+      <a class="brand" href="#hero-section" aria-label="LinkVerse home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="34" height="34" focusable="false">
+            <defs>
+              <linearGradient id="lv-grad-footer" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4B6BFF"/>
+                <stop offset="100%" stop-color="#2438D6"/>
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="11" fill="url(#lv-grad-footer)"/>
+            <g fill="none" stroke="#FFFFFF" stroke-width="2.6">
+              <rect x="6" y="6" width="11" height="11" rx="3.5"/>
+              <rect x="6" y="23" width="11" height="11" rx="3.5"/>
+            </g>
+            <rect class="lv-amber-eye" x="23" y="6" width="11" height="11" rx="3.5" fill="none" stroke="#FFB020" stroke-width="2.6"/>
+            <rect x="9.7" y="9.7" width="3.6" height="3.6" rx="1.2" fill="#FFFFFF"/>
+            <rect class="lv-amber-dot" x="26.7" y="9.7" width="3.6" height="3.6" rx="1.2" fill="#FFB020"/>
+            <rect x="9.7" y="26.7" width="3.6" height="3.6" rx="1.2" fill="#FFFFFF"/>
+            <g fill="#FFFFFF">
+              <rect x="23" y="24" width="2.2" height="10" rx="1.1"/>
+              <rect x="26.6" y="24" width="1.3" height="10" rx="0.65"/>
+              <rect x="29.4" y="24" width="2.6" height="10" rx="1.3"/>
+              <rect x="33.2" y="24" width="1.3" height="10" rx="0.65"/>
+            </g>
+          </svg>
+        </span>
+        <span class="brand-word">Link<span class="brand-word-accent">Verse</span></span>
+      </a>
+      <p class="footer-tag">One link, every shape.</p>
+      <a class="icon-btn" href="https://github.com/TajkirHossen-14/LinkVerse" target="_blank" rel="noopener" aria-label="LinkVerse on GitHub">
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+      </a>
+    </div>
+    <nav class="footer-col" aria-label="Tools">
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="#workspace-section" data-tab-link="shortener">Shortener</a></li>
+        <li><a href="#workspace-section" data-tab-link="qr">QR Code Generator</a></li>
+        <li><a href="#workspace-section" data-tab-link="barcode">Barcode Generator</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Resources">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#how-section">How It Works</a></li>
+        <li><a href="#faq-section">FAQ</a></li>
+        <li><a href="https://github.com/TajkirHossen-14/LinkVerse/issues" target="_blank" rel="noopener">Report an Issue</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <p>© <span id="year">2026</span> LinkVerse · All Rights Reserved</p>
+    <p class="mono footer-mono">one link · every shape</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
