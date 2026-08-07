@@ -78,17 +78,22 @@ cd LinkVerse
 
 ```
 LinkVerse/
-├── index.html          # Single-page app: navbar, hero, workspace, history, FAQ, footer
-├── favicon.svg         # Brand mark used as site favicon
-├── sw.js               # Service worker for offline caching
+│
+├── index.html 
+│        
 ├── css/
-│   └── style.css       # Design tokens, components, responsive breakpoints
+│   └── style.css
+│
 ├── js/
-│   └── app.js          # Theme, tabs, shortener, QR, barcode, decode, presets,
-│                       # share links, history, batch/ZIP, FAQ, unfold animation
+│   └── app.js  
+├── sw.js                            
+│                       
 ├── Assets/
 │   ├── Banner/
 │   └── Favicon/
+│
+├── LICENSE 
+│
 └── README.md
 ```
 
