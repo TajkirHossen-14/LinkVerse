@@ -17,18 +17,31 @@ Free tool to shorten links and instantly turn them into customizable QR codes an
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=5d77fc&height=2&section=header"/>
 
+## 📌 Table of Contents
+
+- [✨ Features](#️-features)
+- [🛠️ Tech Stack](#️-tech-stack)
+- [🚀 Getting Started](#-getting-started)
+- [📁 Project Structure](#-project-structure)
+- [❓ FAQ](#-faq)
+- [🤝🏼 Contributing](#️-contributing)
+- [⭐ Support](#-support)
+- [📜 License](#-license)
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=5d77fc&height=2&section=header"/>
+
 ## ✨ Features
 
-- 🔗 **Link Shortener** — turn any long URL into a short, shareable link (TinyURL primary, is.gd fallback)
-- 🏷️ **Custom Alias** — set your own short link name via is.gd (5–30 chars, letters/numbers/underscores)
-- 📱 **QR Code Generator** — custom colors, separate corner-marker color, gradient fills, logo embed, error-correction level, custom frames, style presets, shareable style links, export as PNG / SVG / PDF
+- 🔗 **Link Shortener** — Turn any long URL into a short, shareable link (TinyURL primary, is.gd fallback)
+- 🏷️ **Custom Alias** — Set your own short link name via is.gd (5–30 chars, letters/numbers/underscores)
+- 📱 **QR Code Generator** — Custom colors, separate corner-marker color, gradient fills, logo embed, error-correction level, custom frames, style presets, shareable style links, export as PNG / SVG / PDF
 - 📊 **Barcode Generator** — Code128, EAN-13, EAN-8, UPC-A, Code39, ITF, and Codabar with live validation and format hints
-- 🔍 **QR Decode** — upload any QR image and read its contents back in-browser
-- 📦 **Batch Generation** — generate up to 25 short links, QR codes, or barcodes at once; download as ZIP
-- 🕒 **Local History** — last 15 generations saved in your browser; export as CSV or JSON
-- 🌗 **Dark / Light Theme** — toggle it, and it remembers your choice
+- 🔍 **QR Decode** — Upload any QR image and read its contents back in-browser
+- 📦 **Batch Generation** — Generate up to 25 short links, QR codes, or barcodes at once; download as ZIP
+- 🕒 **Local History** — Last 15 generations saved in your browser; export as CSV or JSON
+- 🌗 **Dark / Light Theme** — Toggle it, and it remembers your choice
 - 🚫 **No Sign-Up** — 100% free, no account required
-- 📴 **Offline Support** — service worker caches the app shell and CDN libraries
+- 📴 **Offline Support** — Service worker caches the app shell and CDN libraries
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=5d77fc&height=2&section=header"/>
 
