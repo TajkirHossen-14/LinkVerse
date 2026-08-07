@@ -209,7 +209,7 @@
           <div class="pane pane-controls">
             <h3 class="pane-title">QR code</h3>
             <div class="control">
-              <label for="qr-data">Link or text</label>
+              <label for="qr-data">Link or Text</label>
               <input class="field mono" type="text" id="qr-data" value="https://linkverse.app" spellcheck="false">
             </div>
             <div class="control-row">
@@ -229,16 +229,16 @@
 
             <!-- Gradient fill -->
             <div class="control">
-              <label for="qr-fill">Fill style</label>
+              <label for="qr-fill">Fill Style</label>
               <select class="field" id="qr-fill">
-                <option value="solid" selected>Solid colour</option>
-                <option value="linear">Linear gradient</option>
-                <option value="radial">Radial gradient</option>
+                <option value="solid" selected>Solid Colour</option>
+                <option value="linear">Linear Gradient</option>
+                <option value="radial">Radial Gradient</option>
               </select>
             </div>
             <div class="control-row" id="qr-gradient-row" hidden>
               <div class="control">
-                <label for="qr-grad-2">Gradient end</label>
+                <label for="qr-grad-2">Gradient End</label>
                 <input class="color" type="color" id="qr-grad-2" value="#FFB020">
               </div>
               <div class="control">
@@ -256,39 +256,39 @@
               <div class="control">
                 <label for="qr-frame">Frame</label>
                 <select class="field" id="qr-frame">
-                  <option value="none" selected>No frame</option>
-                  <option value="border">Simple border</option>
-                  <option value="label">Card + label</option>
-                  <option value="brackets">Corner brackets</option>
+                  <option value="none" selected>No Frame</option>
+                  <option value="border">Simple Border</option>
+                  <option value="label">Card + Label</option>
+                  <option value="brackets">Corner Brackets</option>
                 </select>
               </div>
               <div class="control">
-                <label for="qr-frame-color">Frame colour</label>
+                <label for="qr-frame-color">Frame Colour</label>
                 <input class="color" type="color" id="qr-frame-color" value="#3654FF">
               </div>
             </div>
             <div class="control" id="qr-frame-label-row" hidden>
-              <label for="qr-frame-label">Frame label</label>
+              <label for="qr-frame-label">Frame Label</label>
               <input class="field" type="text" id="qr-frame-label" value="SCAN ME" maxlength="24">
             </div>
             <div class="control-row">
               <div class="control">
-                <label for="qr-dot-style">Module style</label>
+                <label for="qr-dot-style">Module Style</label>
                 <select class="field" id="qr-dot-style">
                   <option value="square">Square</option>
                   <option value="rounded" selected>Rounded</option>
                   <option value="dots">Dots</option>
                   <option value="classy">Classy</option>
-                  <option value="extra-rounded">Extra rounded</option>
+                  <option value="extra-rounded">Extra Rounded</option>
                 </select>
               </div>
               <div class="control">
-                <label for="qr-ecc">Error correction</label>
+                <label for="qr-ecc">Error Correction</label>
                 <select class="field" id="qr-ecc">
                   <option value="L">L — 7%</option>
                   <option value="M">M — 15%</option>
                   <option value="Q" selected>Q — 25%</option>
-                  <option value="H">H — 30% (logo safe)</option>
+                  <option value="H">H — 30% (Logo Safe)</option>
                 </select>
               </div>
             </div>
@@ -297,26 +297,26 @@
               <input class="range" type="range" id="qr-size" min="160" max="1024" step="16" value="320">
             </div>
             <div class="control">
-              <label for="qr-logo">Center logo <span class="muted">(optional)</span></label>
+              <label for="qr-logo">Center Logo <span class="muted">(Optional)</span></label>
               <div class="file-row">
                 <input type="file" id="qr-logo" accept="image/*" class="file-input">
-                <label class="btn btn-ghost btn-block" for="qr-logo"><i class="fa-solid fa-image" aria-hidden="true"></i> Upload logo</label>
+                <label class="btn btn-ghost btn-block" for="qr-logo"><i class="fa-solid fa-image" aria-hidden="true"></i> Upload Logo</label>
                 <button class="btn btn-ghost btn-sm" type="button" id="qr-logo-clear" hidden>Remove</button>
               </div>
             </div>
 
             <!-- Presets -->
             <div class="control preset-block">
-              <label for="qr-preset">Style presets</label>
+              <label for="qr-preset">Style Presets</label>
               <div class="preset-row">
                 <select class="field" id="qr-preset">
-                  <option value="">Choose a preset…</option>
+                  <option value="">Choose a Preset…</option>
                 </select>
                 <button class="icon-btn" type="button" id="qr-preset-save" aria-label="Save current style as a preset"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i></button>
                 <button class="icon-btn" type="button" id="qr-preset-delete" aria-label="Delete selected preset"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
               </div>
               <button class="btn btn-ghost btn-block btn-sm" type="button" id="qr-share">
-                <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Copy shareable style link
+                <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Copy Shareable Style Link
               </button>
             </div>
             <p class="tool-msg" id="qr-msg" role="status" aria-live="polite"></p>
@@ -335,14 +335,14 @@
 
             <!-- Scan-back / decode -->
             <div class="decode-block">
-              <h4 class="decode-title"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Decode a QR image</h4>
+              <h4 class="decode-title"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Decode a QR Image</h4>
               <p class="hint">Upload a QR image to read its contents back. Runs entirely in your browser.</p>
               <div class="file-row">
                 <input type="file" id="qr-decode-file" accept="image/*" class="file-input">
-                <label class="btn btn-ghost btn-block" for="qr-decode-file"><i class="fa-solid fa-upload" aria-hidden="true"></i> Upload QR image</label>
+                <label class="btn btn-ghost btn-block" for="qr-decode-file"><i class="fa-solid fa-upload" aria-hidden="true"></i> Upload QR Image</label>
               </div>
               <div class="decode-result" id="qr-decode-result" hidden>
-                <p class="result-label">Decoded content</p>
+                <p class="result-label">Decoded Content</p>
                 <div class="result-link">
                   <span class="mono" id="qr-decode-text">—</span>
                   <button class="icon-btn" type="button" id="qr-decode-copy" aria-label="Copy decoded text"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
@@ -389,7 +389,7 @@
             </div>
             <div class="control-row">
               <div class="control">
-                <label for="bar-width">Bar width <span class="mono muted" id="bar-width-out">2</span></label>
+                <label for="bar-width">Bar Width <span class="mono muted" id="bar-width-out">2</span></label>
                 <input class="range" type="range" id="bar-width" min="1" max="5" step="0.5" value="2">
               </div>
               <div class="control">
@@ -455,7 +455,7 @@
               </select>
             </div>
             <div class="control" id="batch-format-wrap" hidden>
-              <label for="batch-format">File format</label>
+              <label for="batch-format">File Format</label>
               <select class="field" id="batch-format">
                 <option value="png" selected>PNG</option>
                 <option value="svg">SVG</option>
