@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LinkVerse – Turn any link into every shape it needs to be</title>
+<title>LinkVerse — Turn any link into every shape it needs to be</title>
 <meta name="description" content="LinkVerse is a free, no-sign-up tool that shortens any link and instantly turns it into a customizable QR code or barcode. Export PNG, SVG and PDF. History stays in your browser.">
 <meta name="theme-color" content="#3654FF">
 
@@ -226,6 +226,51 @@
                 <input class="color" type="color" id="qr-corner" value="#3654FF">
               </div>
             </div>
+
+            <!-- Gradient fill -->
+            <div class="control">
+              <label for="qr-fill">Fill style</label>
+              <select class="field" id="qr-fill">
+                <option value="solid" selected>Solid colour</option>
+                <option value="linear">Linear gradient</option>
+                <option value="radial">Radial gradient</option>
+              </select>
+            </div>
+            <div class="control-row" id="qr-gradient-row" hidden>
+              <div class="control">
+                <label for="qr-grad-2">Gradient end</label>
+                <input class="color" type="color" id="qr-grad-2" value="#FFB020">
+              </div>
+              <div class="control">
+                <label for="qr-grad-rot">Rotation <span class="mono muted" id="qr-grad-rot-out">45°</span></label>
+                <input class="range" type="range" id="qr-grad-rot" min="0" max="360" step="15" value="45">
+              </div>
+              <div class="control control-check">
+                <input type="checkbox" id="qr-grad-corners" checked>
+                <label for="qr-grad-corners">Apply to corners too</label>
+              </div>
+            </div>
+
+            <!-- Custom frame -->
+            <div class="control-row">
+              <div class="control">
+                <label for="qr-frame">Frame</label>
+                <select class="field" id="qr-frame">
+                  <option value="none" selected>No frame</option>
+                  <option value="border">Simple border</option>
+                  <option value="label">Card + label</option>
+                  <option value="brackets">Corner brackets</option>
+                </select>
+              </div>
+              <div class="control">
+                <label for="qr-frame-color">Frame colour</label>
+                <input class="color" type="color" id="qr-frame-color" value="#3654FF">
+              </div>
+            </div>
+            <div class="control" id="qr-frame-label-row" hidden>
+              <label for="qr-frame-label">Frame label</label>
+              <input class="field" type="text" id="qr-frame-label" value="SCAN ME" maxlength="24">
+            </div>
             <div class="control-row">
               <div class="control">
                 <label for="qr-dot-style">Module style</label>
@@ -259,6 +304,21 @@
                 <button class="btn btn-ghost btn-sm" type="button" id="qr-logo-clear" hidden>Remove</button>
               </div>
             </div>
+
+            <!-- Presets -->
+            <div class="control preset-block">
+              <label for="qr-preset">Style presets</label>
+              <div class="preset-row">
+                <select class="field" id="qr-preset">
+                  <option value="">Choose a preset…</option>
+                </select>
+                <button class="icon-btn" type="button" id="qr-preset-save" aria-label="Save current style as a preset"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i></button>
+                <button class="icon-btn" type="button" id="qr-preset-delete" aria-label="Delete selected preset"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
+              </div>
+              <button class="btn btn-ghost btn-block btn-sm" type="button" id="qr-share">
+                <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Copy shareable style link
+              </button>
+            </div>
             <p class="tool-msg" id="qr-msg" role="status" aria-live="polite"></p>
           </div>
 
@@ -271,6 +331,25 @@
               <button class="btn btn-primary" type="button" data-qr-export="png"><i class="fa-solid fa-download" aria-hidden="true"></i> PNG</button>
               <button class="btn btn-ghost" type="button" data-qr-export="svg">SVG</button>
               <button class="btn btn-ghost" type="button" data-qr-export="pdf">PDF</button>
+            </div>
+
+            <!-- Scan-back / decode -->
+            <div class="decode-block">
+              <h4 class="decode-title"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Decode a QR image</h4>
+              <p class="hint">Upload a QR image to read its contents back. Runs entirely in your browser.</p>
+              <div class="file-row">
+                <input type="file" id="qr-decode-file" accept="image/*" class="file-input">
+                <label class="btn btn-ghost btn-block" for="qr-decode-file"><i class="fa-solid fa-upload" aria-hidden="true"></i> Upload QR image</label>
+              </div>
+              <div class="decode-result" id="qr-decode-result" hidden>
+                <p class="result-label">Decoded content</p>
+                <div class="result-link">
+                  <span class="mono" id="qr-decode-text">—</span>
+                  <button class="icon-btn" type="button" id="qr-decode-copy" aria-label="Copy decoded text"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
+                </div>
+                <button class="btn btn-ghost btn-sm btn-block" type="button" id="qr-decode-use">Use this as the QR content</button>
+              </div>
+              <p class="tool-msg" id="qr-decode-msg" role="status" aria-live="polite"></p>
             </div>
           </div>
         </div>
@@ -348,6 +427,12 @@
             <button class="btn btn-ghost btn-sm" type="button" id="batch-toggle" aria-expanded="false" aria-controls="batch-panel">
               <i class="fa-solid fa-layer-group" aria-hidden="true"></i> Batch mode
             </button>
+            <button class="btn btn-ghost btn-sm" type="button" id="history-csv">
+              <i class="fa-solid fa-file-csv" aria-hidden="true"></i> CSV
+            </button>
+            <button class="btn btn-ghost btn-sm" type="button" id="history-json">
+              <i class="fa-solid fa-file-code" aria-hidden="true"></i> JSON
+            </button>
             <button class="btn btn-ghost btn-sm" type="button" id="history-clear">Clear</button>
           </div>
         </div>
@@ -365,11 +450,20 @@
               <label for="batch-mode">Output</label>
               <select class="field" id="batch-mode">
                 <option value="short">Short links</option>
-                <option value="qr">QR codes (PNG)</option>
-                <option value="barcode">Barcodes (PNG, Code128)</option>
+                <option value="qr">QR codes</option>
+                <option value="barcode">Barcodes (Code128)</option>
+              </select>
+            </div>
+            <div class="control" id="batch-format-wrap" hidden>
+              <label for="batch-format">File format</label>
+              <select class="field" id="batch-format">
+                <option value="png" selected>PNG</option>
+                <option value="svg">SVG</option>
+                <option value="pdf">PDF</option>
               </select>
             </div>
             <button class="btn btn-primary" type="button" id="batch-run"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Run batch</button>
+            <button class="btn btn-ghost" type="button" id="batch-zip" hidden><i class="fa-solid fa-file-zipper" aria-hidden="true"></i> Download ZIP</button>
             <button class="btn btn-ghost" type="button" id="batch-copy">Copy results</button>
           </div>
           <p class="tool-msg" id="batch-msg" role="status" aria-live="polite"></p>
@@ -520,6 +614,8 @@
 <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
