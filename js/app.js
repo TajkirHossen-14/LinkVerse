@@ -1418,7 +1418,7 @@
   updateBarHint();
 
   /* ---------------------------------------------------------
-     Batch mode
+     Batch Mode
   --------------------------------------------------------- */
   var batchToggle = $('#batch-toggle');
   var batchPanel = $('#batch-panel');
