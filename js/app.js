@@ -1102,10 +1102,10 @@
   var qrShare = $('#qr-share');
 
   var BUILTIN_PRESETS = {
-    'Signal (default)': { fg: '#14161C', bg: '#FFFFFF', corner: '#3654FF', dot: 'rounded', ecc: 'Q', fill: 'solid', g2: '#FFB020', rot: 45, gc: true, frame: 'none', fc: '#3654FF', fl: 'SCAN ME' },
+    'Signal (Default)': { fg: '#14161C', bg: '#FFFFFF', corner: '#3654FF', dot: 'rounded', ecc: 'Q', fill: 'solid', g2: '#FFB020', rot: 45, gc: true, frame: 'none', fc: '#3654FF', fl: 'SCAN ME' },
     'Blue \u2192 Amber': { fg: '#3654FF', bg: '#FFFFFF', corner: '#FFB020', dot: 'extra-rounded', ecc: 'Q', fill: 'linear', g2: '#FFB020', rot: 45, gc: true, frame: 'label', fc: '#3654FF', fl: 'SCAN ME' },
     'Midnight': { fg: '#F2F3F5', bg: '#0E0F13', corner: '#3654FF', dot: 'dots', ecc: 'H', fill: 'radial', g2: '#3654FF', rot: 0, gc: false, frame: 'border', fc: '#3654FF', fl: 'SCAN ME' },
-    'Retail tag': { fg: '#14161C', bg: '#FFFFFF', corner: '#14161C', dot: 'square', ecc: 'M', fill: 'solid', g2: '#FFB020', rot: 0, gc: false, frame: 'brackets', fc: '#14161C', fl: 'SCAN ME' }
+    'Retail Tag': { fg: '#14161C', bg: '#FFFFFF', corner: '#14161C', dot: 'square', ecc: 'M', fill: 'solid', g2: '#FFB020', rot: 0, gc: false, frame: 'brackets', fc: '#14161C', fl: 'SCAN ME' }
   };
 
   function currentStyle() {
