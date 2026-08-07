@@ -434,6 +434,51 @@ section { padding: 72px 0; }
 .export-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
 .export-row .btn { flex: 1; min-width: 96px; }
 
+/* Presets, share link, decode block */
+.preset-block { margin-top: 20px; padding-top: 18px; border-top: 1px dashed var(--line-strong); }
+.preset-row { display: flex; gap: 8px; align-items: stretch; margin-bottom: 10px; }
+.preset-row .field { flex: 1; }
+.preset-row .icon-btn { width: 42px; flex: 0 0 auto; }
+
+.decode-block { margin-top: 22px; padding-top: 20px; border-top: 1px dashed var(--line-strong); }
+.decode-title { font-size: .95rem; display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.decode-title i { color: var(--signal); }
+.decode-block .file-row { margin-top: 12px; }
+.decode-result { margin-top: 14px; animation: popin .35s ease both; }
+.decode-result .result-link { margin-bottom: 10px; }
+.decode-result .mono { font-size: .85rem; word-break: break-all; }
+
+/* Frame preview wrapper — mirrors the exported frame so what you see matches */
+.qr-framed { display: inline-block; background: #fff; }
+.qr-framed.frame-border { padding: 14px; border: 4px solid var(--frame-color, #3654FF); border-radius: 14px; }
+.qr-framed.frame-brackets {
+  padding: 18px; position: relative; border-radius: 6px;
+  background-image:
+    linear-gradient(var(--frame-color, #3654FF), var(--frame-color, #3654FF)),
+    linear-gradient(var(--frame-color, #3654FF), var(--frame-color, #3654FF)),
+    linear-gradient(var(--frame-color, #3654FF), var(--frame-color, #3654FF)),
+    linear-gradient(var(--frame-color, #3654FF), var(--frame-color, #3654FF)),
+    linear-gradient(var(--frame-color, #3654FF), var(--frame-color, #3654FF)),
+    linear-gradient(var(--frame-color, #3654FF), var(--frame-color, #3654FF)),
+    linear-gradient(var(--frame-color, #3654FF), var(--frame-color, #3654FF)),
+    linear-gradient(var(--frame-color, #3654FF), var(--frame-color, #3654FF));
+  background-repeat: no-repeat;
+  background-size: 26px 5px, 5px 26px, 26px 5px, 5px 26px, 26px 5px, 5px 26px, 26px 5px, 5px 26px;
+  background-position:
+    left top, left top, right top, right top,
+    left bottom, left bottom, right bottom, right bottom;
+}
+.qr-framed.frame-label {
+  padding: 16px 16px 0; border: 4px solid var(--frame-color, #3654FF);
+  border-radius: 16px; overflow: hidden;
+}
+.qr-frame-caption {
+  display: block; margin: 14px -16px 0; padding: 10px 16px;
+  background: var(--frame-color, #3654FF); color: #fff;
+  font-family: var(--font-display); font-weight: 700; font-size: .95rem;
+  letter-spacing: .14em; text-align: center; text-transform: uppercase;
+}
+
 .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .file-row { display: flex; gap: 10px; align-items: center; position: relative; }
 .file-row .btn { cursor: pointer; }
