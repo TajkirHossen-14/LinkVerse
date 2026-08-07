@@ -15,7 +15,7 @@ Free tool to shorten links and instantly turn them into customizable QR codes an
 
 </div>
 
----
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=5d77fc&height=2&section=header"/>
 
 ## ✨ Features
 
@@ -30,7 +30,7 @@ Free tool to shorten links and instantly turn them into customizable QR codes an
 - 🚫 **No Sign-Up** — 100% free, no account required
 - 📴 **Offline Support** — service worker caches the app shell and CDN libraries
 
----
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=5d77fc&height=2&section=header"/>
 
 ## 🛠️ Tech Stack
 
@@ -46,13 +46,15 @@ Free tool to shorten links and instantly turn them into customizable QR codes an
 | 💾 Storage | `localStorage` (history, theme, QR presets) |
 | 📴 Offline | Service Worker (`sw.js`) |
 
----
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=5d77fc&height=2&section=header"/>
 
+<!--
 ## 📸 Screenshots
 
 _Add screenshots or a demo GIF here once the UI is ready._
 
----
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=5d77fc&height=2&section=header"/>
+-->
 
 ## 🚀 Getting Started
 
@@ -70,7 +72,7 @@ cd LinkVerse
 
 > **Note:** The service worker only registers over `http(s)`, so offline caching activates on a deployed site or local server, not when opening `index.html` directly from the filesystem.
 
----
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=5d77fc&height=2&section=header"/>
 
 ## 📁 Project Structure
 
@@ -90,7 +92,7 @@ LinkVerse/
 └── README.md
 ```
 
----
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=5d77fc&height=2&section=header"/>
 
 ## ❓ FAQ
 
@@ -144,7 +146,7 @@ After your first visit the page and its libraries are cached by a service worker
 Your history is saved locally in your browser only; LinkVerse doesn't store it on a server.
 </details>
 
----
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=5d77fc&height=2&section=header"/>
 
 ## 🤝🏼 Contributing
 
@@ -157,13 +159,13 @@ Feel free to check the [issues page](https://github.com/TajkirHossen-14/LinkVers
 4. Push to the branch (`git push origin Feature/Amazing-Feature`)
 5. Open a Pull Request
 
----
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=5d77fc&height=2&section=header"/>
 
 ## ⭐ Support
 
 If you find LinkVerse useful, consider giving it a star ⭐
 
----
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=5d77fc&height=2&section=header"/>
 
 ## 📜 License
 
