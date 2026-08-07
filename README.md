@@ -3,7 +3,7 @@
   <img src="Assets/Banner/LinkVerse_Banner.png" alt="LinkVerse Banner" width="100%">
 </p>
 
-# 🔗 LinkVerse
+# 🔗 [LinkVerse](https://link-verse-eight.vercel.app)
 
 ### One Link, Every Shape
 
@@ -179,12 +179,12 @@ Feel free to check the [issues page](https://github.com/TajkirHossen-14/LinkVers
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=5d77fc&height=2&section=header"/>
 
-## ⭐ Support
-
-If you find LinkVerse useful, consider giving it a star ⭐
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=5d77fc&height=2&section=header"/>
-
 ## 📜 License
 
 This project is licensed under the [MIT License](LICENSE).
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=5d77fc&height=2&section=header"/>
+
+## ⭐ Support
+
+If you find LinkVerse useful, consider giving it a star ⭐
