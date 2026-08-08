@@ -688,7 +688,7 @@
       width: size,
       height: size,
       type: 'canvas',
-      data: qrData.value.trim() || 'https://linkverse.app',
+      data: qrData.value.trim() || 'https://link-verse-eight.vercel.app/',
       margin: Math.round(size * 0.04),
       qrOptions: { errorCorrectionLevel: qrEcc.value },
       dotsOptions: dots,
