@@ -708,8 +708,8 @@ section { padding: 72px 0; }
 
   /* Logo reads a little small on a phone — bump the wordmark and mark */
   .brand-word { font-size: 1.6rem; }
-  .brand-mark { width: 38px; height: 38px; }
-  .brand-mark svg { width: 38px; height: 38px; }
+  .brand-mark { width: 36px; height: 36px; }
+  .brand-mark svg { width: 36px; height: 36px; }
 
   /* Recent: keep every child inside the card instead of spilling past its edge.
      The pills become full-width rows so long links can't force a wider box. */
