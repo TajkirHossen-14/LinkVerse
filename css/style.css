@@ -740,7 +740,7 @@ section { padding: 72px 0; }
 }
 
 @media (max-width: 420px) {
-  .brand-word { font-size: 1.3rem; }
+  .brand-word { font-size: 1.28rem; }
   .export-row .btn { min-width: calc(50% - 5px); }
 }
 
