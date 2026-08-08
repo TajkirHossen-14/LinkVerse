@@ -25,8 +25,8 @@ Free tool to shorten links and instantly turn them into customizable QR codes an
 - [📁 Project Structure](#-project-structure)
 - [❓ FAQ](#-faq)
 - [🤝🏼 Contributing](#️-contributing)
-- [⭐ Support](#-support)
 - [📜 License](#-license)
+- [⭐ Support](#-support)
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=5d77fc&height=2&section=header"/>
 
