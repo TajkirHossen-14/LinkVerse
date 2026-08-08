@@ -1157,7 +1157,7 @@
     qrPresetSel.innerHTML = '';
     var ph = document.createElement('option');
     ph.value = '';
-    ph.textContent = 'Choose a preset\u2026';
+    ph.textContent = 'Choose a Preset\u2026';
     qrPresetSel.appendChild(ph);
 
     var gBuilt = document.createElement('optgroup');
@@ -1418,7 +1418,7 @@
   updateBarHint();
 
   /* ---------------------------------------------------------
-     Batch Mode
+     Batch mode
   --------------------------------------------------------- */
   var batchToggle = $('#batch-toggle');
   var batchPanel = $('#batch-panel');
