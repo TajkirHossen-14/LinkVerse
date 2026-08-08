@@ -707,7 +707,7 @@ section { padding: 72px 0; }
   .batch-controls .btn { flex: 1; }
 
   /* Logo reads a little small on a phone — bump the wordmark and mark */
-  .brand-word { font-size: 1.3rem; }
+  .brand-word { font-size: 1.6rem; }
   .brand-mark { width: 38px; height: 38px; }
   .brand-mark svg { width: 38px; height: 38px; }
 
@@ -740,7 +740,7 @@ section { padding: 72px 0; }
 }
 
 @media (max-width: 420px) {
-  .brand-word { font-size: 1.05rem; }
+  .brand-word { font-size: 1.26rem; }
   .export-row .btn { min-width: calc(50% - 5px); }
 }
 
