@@ -1,7 +1,8 @@
 /* ============================================================
    LinkVerse — design system
    Display: Space Grotesk · Body: Inter · Data: JetBrains Mono
-   ============================================================ */
+   ============================================================ 
+*/
 
 :root {
   --paper: #F5F6F8;
@@ -704,6 +705,36 @@ section { padding: 72px 0; }
   .quick-actions .btn { min-width: 100%; }
   .batch-controls .control { min-width: 100%; }
   .batch-controls .btn { flex: 1; }
+
+  /* Logo reads a little small on a phone — bump the wordmark and mark */
+  .brand-word { font-size: 1.3rem; }
+  .brand-mark { width: 38px; height: 38px; }
+  .brand-mark svg { width: 38px; height: 38px; }
+
+  /* Recent: keep every child inside the card instead of spilling past its edge.
+     The pills become full-width rows so long links can't force a wider box. */
+  .history { padding: 18px 16px; overflow: hidden; }
+  .history-head { flex-direction: column; align-items: stretch; gap: 12px; }
+  .history-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .history-tools .btn { width: 100%; justify-content: center; }
+
+  .history-list {
+    display: flex; flex-direction: column; gap: 8px;
+    overflow-x: hidden; max-width: 100%;
+  }
+  .history-item {
+    width: 100%; max-width: 100%; flex: 0 0 auto;
+    border-radius: var(--r-md); padding: 10px 10px 10px 14px;
+    gap: 8px; box-sizing: border-box;
+  }
+  /* min-width:0 lets the ellipsis actually engage inside a flex row */
+  .history-item .hi-text { flex: 1 1 auto; min-width: 0; max-width: none; }
+  .history-item .hi-type { flex: 0 0 auto; }
+  .history-item button { flex: 0 0 auto; }
+
+  .batch-results { max-width: 100%; }
+  .batch-results li { flex-direction: column; align-items: flex-start; }
+  .batch-results .br-src, .batch-results .br-out { max-width: 100%; min-width: 0; }
   .footer-inner { grid-template-columns: 1fr; }
   .footer-bottom { flex-direction: column; align-items: flex-start; }
 }
