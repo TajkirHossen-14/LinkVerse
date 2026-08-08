@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
 <link rel="stylesheet" href="css/style.css">
-<link rel="icon" type="image/svg+xml" href="Assets/Favicon/favicon.svg">
-<link rel="apple-touch-icon" href="Assets/Favicon/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
 
 <script>
   // Theme must be applied before first paint to avoid a flash of the wrong mode.
@@ -103,7 +103,7 @@
           <i class="fa-solid fa-link field-icon" aria-hidden="true"></i>
           <input class="field mono" type="text" id="hero-input" name="url" placeholder="Paste your link…" spellcheck="false" inputmode="url">
         </div>
-        <button class="btn btn-primary btn-lg" type="submit" id="hero-submit">Shorten it <span aria-hidden="true">→</span></button>
+        <button class="btn btn-primary btn-lg" type="submit" id="hero-submit">Shorten It <span aria-hidden="true">→</span></button>
       </form>
       <p class="hero-note" id="hero-note" role="status" aria-live="polite">Nothing is stored on a server — your history lives in this browser only.</p>
 
@@ -207,7 +207,7 @@
       <div class="panel" id="panel-qr" role="tabpanel" aria-labelledby="tab-qr" tabindex="0" hidden>
         <div class="panel-grid">
           <div class="pane pane-controls">
-            <h3 class="pane-title">QR code</h3>
+            <h3 class="pane-title">QR Code</h3>
             <div class="control">
               <label for="qr-data">Link or Text</label>
               <input class="field mono" type="text" id="qr-data" value="https://linkverse.app" spellcheck="false">
@@ -288,7 +288,7 @@
                   <option value="L">L — 7%</option>
                   <option value="M">M — 15%</option>
                   <option value="Q" selected>Q — 25%</option>
-                  <option value="H">H — 30% (Logo Safe)</option>
+                  <option value="H">H — 30% (logo Safe)</option>
                 </select>
               </div>
             </div>
@@ -342,7 +342,7 @@
                 <label class="btn btn-ghost btn-block" for="qr-decode-file"><i class="fa-solid fa-upload" aria-hidden="true"></i> Upload QR Image</label>
               </div>
               <div class="decode-result" id="qr-decode-result" hidden>
-                <p class="result-label">Decoded Content</p>
+                <p class="result-label">Decoded content</p>
                 <div class="result-link">
                   <span class="mono" id="qr-decode-text">—</span>
                   <button class="icon-btn" type="button" id="qr-decode-copy" aria-label="Copy decoded text"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
@@ -363,12 +363,12 @@
             <div class="control">
               <label for="bar-format">Format</label>
               <select class="field" id="bar-format">
-                <option value="CODE128" selected>Code128 — any text</option>
+                <option value="CODE128" selected>Code128 — Any text</option>
                 <option value="CODE39">Code39 — A–Z, 0–9</option>
                 <option value="EAN13">EAN-13 — 12–13 digits</option>
                 <option value="EAN8">EAN-8 — 7–8 digits</option>
                 <option value="UPC">UPC-A — 11–12 digits</option>
-                <option value="ITF">ITF — even digit count</option>
+                <option value="ITF">ITF — Even digit count</option>
                 <option value="codabar">Codabar — A1234B</option>
               </select>
               <p class="hint" id="bar-hint">Code128 encodes any ASCII text, including full URLs.</p>
@@ -425,7 +425,7 @@
           <h3><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Recent</h3>
           <div class="history-tools">
             <button class="btn btn-ghost btn-sm" type="button" id="batch-toggle" aria-expanded="false" aria-controls="batch-panel">
-              <i class="fa-solid fa-layer-group" aria-hidden="true"></i> Batch Mode
+              <i class="fa-solid fa-layer-group" aria-hidden="true"></i> Batch mode
             </button>
             <button class="btn btn-ghost btn-sm" type="button" id="history-csv">
               <i class="fa-solid fa-file-csv" aria-hidden="true"></i> CSV
@@ -455,7 +455,7 @@
               </select>
             </div>
             <div class="control" id="batch-format-wrap" hidden>
-              <label for="batch-format">File Format</label>
+              <label for="batch-format">File format</label>
               <select class="field" id="batch-format">
                 <option value="png" selected>PNG</option>
                 <option value="svg">SVG</option>
