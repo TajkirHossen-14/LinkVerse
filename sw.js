@@ -5,7 +5,7 @@
    ============================================================ 
 */
 
-var CACHE = 'linkverse-v1';
+var CACHE = 'linkverse-v2';
 
 // Local shell files, cached on install.
 var SHELL = [
@@ -47,7 +47,7 @@ self.addEventListener('fetch', function (event) {
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
   // Never cache the shortener APIs — a stale short link would be wrong.
-  if (/tinyurl\.com|is\.gd/.test(url.hostname)) return;
+  if (/tinyurl\.com|da\.gd|clck\.ru|is\.gd/.test(url.hostname)) return;
 
   // CDN libraries and fonts: cache-first, they are versioned and immutable.
   var isVendor = /jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com/.test(url.hostname);
