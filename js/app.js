@@ -3,16 +3,14 @@
    Static, client-side only. History lives in localStorage.
    ============================================================ 
 */
-(function () 
-{
+(function () {
   'use strict';
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var STORE = 
-  {
+  var STORE = {
     theme: 'linkverse.theme',
     history: 'linkverse.history'
   };
@@ -300,37 +298,127 @@
     });
   }
 
-  // TinyURL — primary
-  function shortenTinyUrl(url) {
+  /* Errors carry a machine-readable `code` so the UI can explain the real cause
+     instead of always guessing "alias taken":
+       alias_taken | alias_invalid | network | timeout | service        */
+  function shortError(code, message) {
+    var e = new Error(message || code);
+    e.code = code;
+    return e;
+  }
+
+  // TinyURL — primary provider. Its api-create endpoint also accepts &alias=,
+  // which is what makes custom aliases work (verified live: fresh alias -> 200,
+  // taken alias -> 422, malformed alias/url -> 400).
+  function shortenTinyUrl(url, alias) {
     var api = 'https://tinyurl.com/api-create.php?url=' + encodeURIComponent(url);
+    if (alias) api += '&alias=' + encodeURIComponent(alias);
     return withTimeout(fetch(api).then(function (r) {
-      if (!r.ok) throw new Error('tinyurl http ' + r.status);
-      return r.text();
-    }).then(function (text) {
-      var out = (text || '').trim();
-      if (!/^https?:\/\//i.test(out)) throw new Error('tinyurl bad response');
-      return { url: out, service: 'TinyURL' };
+      return r.text().then(function (text) {
+        var out = (text || '').trim();
+        if (r.ok && /^https?:\/\//i.test(out)) return { url: out, service: 'TinyURL' };
+        // 422 means the requested keyword is already in use.
+        if (r.status === 422) throw shortError(alias ? 'alias_taken' : 'service', 'tinyurl 422');
+        if (r.status === 400) throw shortError(alias ? 'alias_invalid' : 'service', 'tinyurl 400');
+        throw shortError('service', 'tinyurl http ' + r.status);
+      });
+    }, function () {
+      // fetch() itself rejected: offline, DNS, or a CORS wall
+      throw shortError('network', 'tinyurl unreachable');
     }), 9000);
   }
 
-  // is.gd — fallback, also the only one supporting custom aliases here
+  // da.gd — secondary provider. Alias-capable via &shorturl=; returns the short
+  // URL as plain text, and HTTP 400 + "already taken" when the alias is in use.
+  function shortenDaGd(url, alias) {
+    var api = 'https://da.gd/shorten?url=' + encodeURIComponent(url);
+    if (alias) api += '&shorturl=' + encodeURIComponent(alias);
+    return withTimeout(fetch(api).then(function (r) {
+      return r.text().then(function (text) {
+        var out = (text || '').trim();
+        if (r.ok && /^https?:\/\//i.test(out)) return { url: out, service: 'da.gd' };
+        if (alias && /taken|exist|use/i.test(out)) throw shortError('alias_taken', out);
+        if (alias && r.status === 400) throw shortError('alias_invalid', out || 'da.gd 400');
+        throw shortError('service', 'da.gd http ' + r.status);
+      });
+    }, function () {
+      throw shortError('network', 'da.gd unreachable');
+    }), 9000);
+  }
+
+  // is.gd — tertiary provider, also alias-capable via &shorturl=.
+  // Kept as a genuine fallback: some networks block it (CORS), so its failures
+  // must never be reported to the user as "alias already taken".
   function shortenIsGd(url, alias) {
     var api = 'https://is.gd/create.php?format=json&url=' + encodeURIComponent(url);
     if (alias) api += '&shorturl=' + encodeURIComponent(alias);
     return withTimeout(fetch(api).then(function (r) {
-      return r.json();
-    }).then(function (data) {
-      if (data && data.shorturl) return { url: data.shorturl, service: 'is.gd' };
-      throw new Error((data && data.errormessage) || 'is.gd failed');
+      return r.json().catch(function () { throw shortError('service', 'is.gd bad json'); })
+        .then(function (data) {
+          if (data && data.shorturl) return { url: data.shorturl, service: 'is.gd' };
+          // errorcode 2 == requested short URL already exists / is invalid
+          if (data && data.errorcode === 2) {
+            throw shortError('alias_taken', (data.errormessage || 'is.gd alias rejected'));
+          }
+          throw shortError('service', (data && data.errormessage) || 'is.gd failed');
+        });
+    }, function () {
+      throw shortError('network', 'is.gd unreachable');
     }), 9000);
   }
 
+  // clck.ru — last-resort plain shortener (no alias support).
+  function shortenClck(url) {
+    var api = 'https://clck.ru/--?url=' + encodeURIComponent(url);
+    return withTimeout(fetch(api).then(function (r) {
+      return r.text().then(function (text) {
+        var out = (text || '').trim();
+        if (r.ok && /^https?:\/\//i.test(out)) return { url: out, service: 'clck.ru' };
+        throw shortError('service', 'clck.ru http ' + r.status);
+      });
+    }, function () {
+      throw shortError('network', 'clck.ru unreachable');
+    }), 9000);
+  }
+
+  /* Try providers in order. A definitive answer (success, or "this alias is
+     taken/invalid") stops the chain; only transport-level problems fall through
+     to the next provider, so we never silently drop the user's alias.
+     A single flaky request is retried once against the same provider, because
+     these free endpoints occasionally drop a connection. */
   function shortenLink(url, alias) {
-    if (alias) {
-      // Custom aliases are only supported by is.gd
-      return shortenIsGd(url, alias);
+    // Alias-capable providers only when an alias was requested — otherwise the
+    // chain would quietly hand back a link without the keyword the user asked for.
+    var providers = alias
+      ? [shortenTinyUrl, shortenDaGd, shortenIsGd]
+      : [shortenTinyUrl, shortenDaGd, shortenClck, shortenIsGd];
+    var firstErr = null;
+
+    function tryOnce(fn, allowRetry) {
+      return fn(url, alias).catch(function (err) {
+        var code = (err && err.code) || 'service';
+        if (allowRetry && code === 'network') {
+          // brief backoff, then one more shot at the same provider
+          return new Promise(function (resolve) { setTimeout(resolve, 700); })
+            .then(function () { return fn(url, alias); });
+        }
+        throw err;
+      });
     }
-    return shortenTinyUrl(url).catch(function () { return shortenIsGd(url); });
+
+    function attempt(i) {
+      if (i >= providers.length) {
+        return Promise.reject(firstErr || shortError('service', 'all providers failed'));
+      }
+      return tryOnce(providers[i], i === 0).catch(function (err) {
+        var code = (err && err.code) || 'service';
+        // Definitive alias verdicts are the same everywhere — don't retry them.
+        if (code === 'alias_taken' || code === 'alias_invalid') throw err;
+        if (!firstErr || firstErr.code === 'service') firstErr = err;
+        return attempt(i + 1);
+      });
+    }
+    return attempt(0);
   }
 
   /* ---------------------------------------------------------
@@ -524,9 +612,9 @@
       setMsg(msgEl, 'That doesn\u2019t look like a valid URL. Try something like example.com/page', 'is-error');
       return Promise.reject(new Error('invalid'));
     }
-    if (alias && !/^[A-Za-z0-9_]{5,30}$/.test(alias)) {
-      setMsg(msgEl, 'Aliases must be 5\u201330 characters: letters, numbers or underscores.', 'is-error');
-      return Promise.reject(new Error('alias'));
+    if (alias && !/^[A-Za-z0-9_-]{5,30}$/.test(alias)) {
+      setMsg(msgEl, 'Aliases must be 5\u201330 characters: letters, numbers, hyphens or underscores.', 'is-error');
+      return Promise.reject(shortError('alias_invalid', 'alias format'));
     }
     var original = btn ? btn.innerHTML : '';
     if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i> Shortening…'; }
@@ -538,10 +626,19 @@
       setMsg(msgEl, 'Done — shortened via ' + res.service + '.', 'is-ok');
       return res;
     }).catch(function (err) {
-      var reason = (err && err.message) || '';
-      var text = alias
-        ? 'Couldn\u2019t create that alias — it may already be taken. Try another one.'
-        : 'Shortening failed (' + (reason === 'timeout' ? 'request timed out' : 'network or service unavailable') + '). Please try again.';
+      var code = (err && err.code) || ((err && err.message) === 'timeout' ? 'timeout' : 'service');
+      var text;
+      if (code === 'alias_taken') {
+        text = '\u201C' + alias + '\u201D is already taken. Try a different alias.';
+      } else if (code === 'alias_invalid') {
+        text = 'That alias was rejected — use 5\u201330 letters, numbers, hyphens or underscores.';
+      } else if (code === 'timeout') {
+        text = 'The shortening service timed out. Please try again.';
+      } else if (code === 'network') {
+        text = 'Couldn\u2019t reach a shortening service. Check your connection and try again.';
+      } else {
+        text = 'Shortening failed — the service is unavailable right now. Please try again.';
+      }
       setMsg(msgEl, text, 'is-error');
       throw err;
     }).finally(function () {
@@ -688,7 +785,7 @@
       width: size,
       height: size,
       type: 'canvas',
-      data: qrData.value.trim() || 'https://link-verse-eight.vercel.app/',
+      data: qrData.value.trim() || 'https://linkverse.app',
       margin: Math.round(size * 0.04),
       qrOptions: { errorCorrectionLevel: qrEcc.value },
       dotsOptions: dots,
@@ -1102,10 +1199,10 @@
   var qrShare = $('#qr-share');
 
   var BUILTIN_PRESETS = {
-    'Signal (Default)': { fg: '#14161C', bg: '#FFFFFF', corner: '#3654FF', dot: 'rounded', ecc: 'Q', fill: 'solid', g2: '#FFB020', rot: 45, gc: true, frame: 'none', fc: '#3654FF', fl: 'SCAN ME' },
+    'Signal (default)': { fg: '#14161C', bg: '#FFFFFF', corner: '#3654FF', dot: 'rounded', ecc: 'Q', fill: 'solid', g2: '#FFB020', rot: 45, gc: true, frame: 'none', fc: '#3654FF', fl: 'SCAN ME' },
     'Blue \u2192 Amber': { fg: '#3654FF', bg: '#FFFFFF', corner: '#FFB020', dot: 'extra-rounded', ecc: 'Q', fill: 'linear', g2: '#FFB020', rot: 45, gc: true, frame: 'label', fc: '#3654FF', fl: 'SCAN ME' },
     'Midnight': { fg: '#F2F3F5', bg: '#0E0F13', corner: '#3654FF', dot: 'dots', ecc: 'H', fill: 'radial', g2: '#3654FF', rot: 0, gc: false, frame: 'border', fc: '#3654FF', fl: 'SCAN ME' },
-    'Retail Tag': { fg: '#14161C', bg: '#FFFFFF', corner: '#14161C', dot: 'square', ecc: 'M', fill: 'solid', g2: '#FFB020', rot: 0, gc: false, frame: 'brackets', fc: '#14161C', fl: 'SCAN ME' }
+    'Retail tag': { fg: '#14161C', bg: '#FFFFFF', corner: '#14161C', dot: 'square', ecc: 'M', fill: 'solid', g2: '#FFB020', rot: 0, gc: false, frame: 'brackets', fc: '#14161C', fl: 'SCAN ME' }
   };
 
   function currentStyle() {
@@ -1157,7 +1254,7 @@
     qrPresetSel.innerHTML = '';
     var ph = document.createElement('option');
     ph.value = '';
-    ph.textContent = 'Choose a Preset\u2026';
+    ph.textContent = 'Choose a preset\u2026';
     qrPresetSel.appendChild(ph);
 
     var gBuilt = document.createElement('optgroup');
