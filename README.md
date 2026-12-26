@@ -32,16 +32,16 @@ Free tool to shorten links and instantly turn them into customizable QR codes an
 
 ## ✨ Features
 
-- 🔗 **Link Shortener** — Turn any long URL into a short, shareable link (TinyURL primary, is.gd fallback)
-- 🏷️ **Custom Alias** — Set your own short link name via is.gd (5–30 chars, letters/numbers/underscores)
-- 📱 **QR Code Generator** — Custom colors, separate corner-marker color, gradient fills, logo embed, error-correction level, custom frames, style presets, shareable style links, export as PNG / SVG / PDF
-- 📊 **Barcode Generator** — Code128, EAN-13, EAN-8, UPC-A, Code39, ITF, and Codabar with live validation and format hints
-- 🔍 **QR Decode** — Upload any QR image and read its contents back in-browser
-- 📦 **Batch Generation** — Generate up to 25 short links, QR codes, or barcodes at once; download as ZIP
-- 🕒 **Local History** — Last 15 generations saved in your browser; export as CSV or JSON
-- 🌗 **Dark / Light Theme** — Toggle it, and it remembers your choice
-- 🚫 **No Sign-Up** — 100% free, no account required
-- 📴 **Offline Support** — Service worker caches the app shell and CDN libraries
+- 🔗 **Link Shortener** – Turn any long URL into a short, shareable link (TinyURL primary, is.gd fallback)
+- 🏷️ **Custom Alias** – Set your own short link name via is.gd (5–30 chars, letters/numbers/underscores)
+- 📱 **QR Code Generator** – Custom colors, separate corner-marker color, gradient fills, logo embed, error-correction level, custom frames, style presets, shareable style links, export as PNG / SVG / PDF
+- 📊 **Barcode Generator** – Code128, EAN-13, EAN-8, UPC-A, Code39, ITF, and Codabar with live validation and format hints
+- 🔍 **QR Decode** – Upload any QR image and read its contents back in-browser
+- 📦 **Batch Generation** – Generate up to 25 short links, QR codes, or barcodes at once; download as ZIP
+- 🕒 **Local History** – Last 15 generations saved in your browser; export as CSV or JSON
+- 🌗 **Dark / Light Theme** – Toggle it, and it remembers your choice
+- 🚫 **No Sign-Up** – 100% free, no account required
+- 📴 **Offline Support** – Service worker caches the app shell and CDN libraries
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=5d77fc&height=2&section=header"/>
 
@@ -116,7 +116,7 @@ LinkVerse/
 
 <details>
 <summary><strong>Is LinkVerse free to use?</strong></summary>
-Yes — every tool on LinkVerse is free, with no sign-up required.
+Yes – every tool on LinkVerse is free, with no sign-up required.
 </details>
 
 <details>
@@ -131,7 +131,7 @@ QR codes hold more data and scan from any angle; barcodes are the familiar singl
 
 <details>
 <summary><strong>Can I customize the QR code with my own colors or logo?</strong></summary>
-Yes — set your own colors or a linear/radial gradient, choose a frame, pick an error-correction level, and drop a logo into the center. You can save the whole look as a preset or copy a shareable style link.
+Yes – set your own colors or a linear/radial gradient, choose a frame, pick an error-correction level, and drop a logo into the center. You can save the whole look as a preset or copy a shareable style link.
 </details>
 
 <details>
@@ -146,12 +146,12 @@ No account or email is required for any tool.
 
 <details>
 <summary><strong>Can I download what I generate?</strong></summary>
-Yes — export QR codes and barcodes as PNG or SVG (QR also supports PDF). Batch runs can be downloaded as a single ZIP archive, and your history exports as CSV or JSON.
+Yes – export QR codes and barcodes as PNG or SVG (QR also supports PDF). Batch runs can be downloaded as a single ZIP archive, and your history exports as CSV or JSON.
 </details>
 
 <details>
 <summary><strong>Can I read an existing QR code?</strong></summary>
-Yes — upload a QR image in the QR tab and LinkVerse decodes it back to text in your browser. Nothing is uploaded anywhere.
+Yes – upload a QR image in the QR tab and LinkVerse decodes it back to text in your browser. Nothing is uploaded anywhere.
 </details>
 
 <details>
