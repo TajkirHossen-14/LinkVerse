@@ -46,7 +46,7 @@ self.addEventListener('fetch', function (event) {
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
-  // Never cache the shortener APIs — a stale short link would be wrong.
+  // Never cache the shortener APIs – a stale short link would be wrong.
   if (/tinyurl\.com|da\.gd|clck\.ru|is\.gd/.test(url.hostname)) return;
 
   // CDN libraries and fonts: cache-first, they are versioned and immutable.
