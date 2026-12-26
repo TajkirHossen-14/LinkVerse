@@ -1,5 +1,5 @@
 /* ============================================================
-   LinkVerse — application logic
+   LinkVerse – application logic
    Static, client-side only. History lives in localStorage.
    ============================================================ 
 */
@@ -55,14 +55,13 @@
      Theme
   --------------------------------------------------------- */
   var themeBtn = $('#theme-toggle');
-  var themeIcon = $('#theme-icon');
 
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     var dark = theme === 'dark';
-    // Moon shows while dark is active, sun while light is active.
-    if (themeIcon) themeIcon.className = dark ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+    // Sun shows while light is active, moon while dark is active.
     if (themeBtn) {
+      themeBtn.classList.toggle('is-dark', dark);
       themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
       themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
     }
@@ -88,22 +87,19 @@
   var navLinks = $('#nav-links');
   var hamburger = $('#hamburger');
 
-  /* On mobile the theme + GitHub buttons live inside the dropdown menu, leaving
-     only the hamburger on the right. The same nodes are relocated (not cloned)
-     so their listeners and ids stay unique. */
+  /* On mobile the theme button lives inside the dropdown menu, leaving only
+     the hamburger on the right. The same node is relocated (not cloned) so
+     its listener and id stay unique. */
   var navActions = $('#nav-actions');
   var navMobileIcons = $('#nav-mobile-icons');
-  var ghBtn = $('#gh-nav');
   var mobileQuery = window.matchMedia('(max-width: 780px)');
 
   function placeNavIcons(isMobile) {
-    if (!navActions || !navMobileIcons || !ghBtn || !themeBtn) return;
+    if (!navActions || !navMobileIcons || !themeBtn) return;
     if (isMobile) {
       navMobileIcons.appendChild(themeBtn);
-      navMobileIcons.appendChild(ghBtn);
     } else {
-      navActions.insertBefore(ghBtn, navActions.firstChild);
-      navActions.insertBefore(themeBtn, ghBtn.nextSibling);
+      navActions.insertBefore(themeBtn, navActions.firstChild);
     }
   }
 
@@ -156,8 +152,6 @@
   });
 
   $$('#nav-links > a').forEach(function (a) { a.addEventListener('click', closeMenu); });
-  // Keep the menu open when using the theme toggle inside it
-  if (ghBtn) ghBtn.addEventListener('click', closeMenu);
 
   $$('[data-focus-hero]').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -307,7 +301,7 @@
     return e;
   }
 
-  // TinyURL — primary provider. Its api-create endpoint also accepts &alias=,
+  // TinyURL – primary provider. Its api-create endpoint also accepts &alias=,
   // which is what makes custom aliases work (verified live: fresh alias -> 200,
   // taken alias -> 422, malformed alias/url -> 400).
   function shortenTinyUrl(url, alias) {
@@ -328,7 +322,7 @@
     }), 9000);
   }
 
-  // da.gd — secondary provider. Alias-capable via &shorturl=; returns the short
+  // da.gd – secondary provider. Alias-capable via &shorturl=; returns the short
   // URL as plain text, and HTTP 400 + "already taken" when the alias is in use.
   function shortenDaGd(url, alias) {
     var api = 'https://da.gd/shorten?url=' + encodeURIComponent(url);
@@ -346,7 +340,7 @@
     }), 9000);
   }
 
-  // is.gd — tertiary provider, also alias-capable via &shorturl=.
+  // is.gd – tertiary provider, also alias-capable via &shorturl=.
   // Kept as a genuine fallback: some networks block it (CORS), so its failures
   // must never be reported to the user as "alias already taken".
   function shortenIsGd(url, alias) {
@@ -367,7 +361,7 @@
     }), 9000);
   }
 
-  // clck.ru — last-resort plain shortener (no alias support).
+  // clck.ru – last-resort plain shortener (no alias support).
   function shortenClck(url) {
     var api = 'https://clck.ru/--?url=' + encodeURIComponent(url);
     return withTimeout(fetch(api).then(function (r) {
@@ -387,7 +381,7 @@
      A single flaky request is retried once against the same provider, because
      these free endpoints occasionally drop a connection. */
   function shortenLink(url, alias) {
-    // Alias-capable providers only when an alias was requested — otherwise the
+    // Alias-capable providers only when an alias was requested – otherwise the
     // chain would quietly hand back a link without the keyword the user asked for.
     var providers = alias
       ? [shortenTinyUrl, shortenDaGd, shortenIsGd]
@@ -412,7 +406,7 @@
       }
       return tryOnce(providers[i], i === 0).catch(function (err) {
         var code = (err && err.code) || 'service';
-        // Definitive alias verdicts are the same everywhere — don't retry them.
+        // Definitive alias verdicts are the same everywhere – don't retry them.
         if (code === 'alias_taken' || code === 'alias_invalid') throw err;
         if (!firstErr || firstErr.code === 'service') firstErr = err;
         return attempt(i + 1);
@@ -452,13 +446,13 @@
     if (!items.length) {
       var empty = document.createElement('li');
       empty.className = 'history-empty';
-      empty.textContent = 'Nothing yet — shorten a link or generate a code and it will show up here.';
+      empty.textContent = 'Nothing yet – shorten a link or generate a code and it will show up here.';
       historyList.appendChild(empty);
       return;
     }
     items.forEach(function (item) {
       var li = document.createElement('li');
-      li.className = 'history-item';
+      li.className = 'history-item' + (item.type === 'barcode' ? ' is-bar' : '');
 
       var type = document.createElement('span');
       type.className = 'hi-type' + (item.type === 'barcode' ? ' bar' : '');
@@ -573,7 +567,7 @@
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) { toast('Copy failed — select it manually'); }
+      try { document.execCommand('copy'); done(); } catch (e) { toast('Copy failed – select it manually'); }
       document.body.removeChild(ta);
     }
   }
@@ -623,7 +617,7 @@
     return shortenLink(url, alias).then(function (res) {
       showShortResult(res.url, url, res.service);
       addHistory('short', res.url, url);
-      setMsg(msgEl, 'Done — shortened via ' + res.service + '.', 'is-ok');
+      setMsg(msgEl, 'Done – shortened via ' + res.service + '.', 'is-ok');
       return res;
     }).catch(function (err) {
       var code = (err && err.code) || ((err && err.message) === 'timeout' ? 'timeout' : 'service');
@@ -631,13 +625,13 @@
       if (code === 'alias_taken') {
         text = '\u201C' + alias + '\u201D is already taken. Try a different alias.';
       } else if (code === 'alias_invalid') {
-        text = 'That alias was rejected — use 5\u201330 letters, numbers, hyphens or underscores.';
+        text = 'That alias was rejected – use 5\u201330 letters, numbers, hyphens or underscores.';
       } else if (code === 'timeout') {
         text = 'The shortening service timed out. Please try again.';
       } else if (code === 'network') {
         text = 'Couldn\u2019t reach a shortening service. Check your connection and try again.';
       } else {
-        text = 'Shortening failed — the service is unavailable right now. Please try again.';
+        text = 'Shortening failed – the service is unavailable right now. Please try again.';
       }
       setMsg(msgEl, text, 'is-error');
       throw err;
@@ -688,14 +682,14 @@
   var heroInput = $('#hero-input');
   var heroNote = $('#hero-note');
   var heroSubmit = $('#hero-submit');
-  var HERO_DEFAULT = 'Nothing is stored on a server — your history lives in this browser only.';
+  var HERO_DEFAULT = 'Nothing is stored on a server – your history lives in this browser only.';
 
   if (heroForm) {
     heroForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var val = heroInput.value.trim();
       if (!val) {
-        setMsg(heroNote, 'Paste a link first — anything like example.com/page works.', 'is-error');
+        setMsg(heroNote, 'Paste a link first – anything like example.com/page works.', 'is-error');
         heroInput.focus();
         return;
       }
@@ -898,7 +892,7 @@
 
   function renderQR() {
     if (!qrHolder || typeof window.QRCodeStyling === 'undefined') {
-      setMsg(qrMsg, 'QR library could not be loaded — check your connection.', 'is-error');
+      setMsg(qrMsg, 'QR library could not be loaded – check your connection.', 'is-error');
       return;
     }
     var value = qrData.value.trim();
@@ -967,7 +961,7 @@
       var file = qrLogoInput.files && qrLogoInput.files[0];
       if (!file) return;
       if (file.size > 2 * 1024 * 1024) {
-        setMsg(qrMsg, 'Logo is larger than 2 MB — pick a smaller image.', 'is-error');
+        setMsg(qrMsg, 'Logo is larger than 2 MB – pick a smaller image.', 'is-error');
         qrLogoInput.value = '';
         return;
       }
@@ -977,7 +971,7 @@
         if (qrEcc.value !== 'H') { qrEcc.value = 'H'; }
         qrLogoClear.hidden = false;
         renderQR();
-        setMsg(qrMsg, 'Logo added — error correction raised to H so the code stays scannable.', 'is-ok');
+        setMsg(qrMsg, 'Logo added – error correction raised to H so the code stays scannable.', 'is-ok');
       };
       reader.readAsDataURL(file);
     });
@@ -998,7 +992,7 @@
   function exportQR(kind) {
     if (typeof window.QRCodeStyling === 'undefined') { toast('QR library not available'); return; }
     var value = qrData.value.trim();
-    if (!value) { setMsg(qrMsg, 'Nothing to export — add a link first.', 'is-error'); return; }
+    if (!value) { setMsg(qrMsg, 'Nothing to export – add a link first.', 'is-error'); return; }
     var name = 'linkverse-qr';
     var exporter = new window.QRCodeStyling(qrOptions(true));
 
@@ -1372,7 +1366,7 @@
     EAN8: { hint: 'EAN-8 needs exactly 7 digits (check digit added) or 8 digits.', sample: '9638507' },
     UPC: { hint: 'UPC-A needs exactly 11 digits (check digit added) or 12 digits.', sample: '01234567890' },
     ITF: { hint: 'ITF needs an even number of digits.', sample: '12345678' },
-    codabar: { hint: 'Codabar starts and ends with A, B, C or D — e.g. A1234B.', sample: 'A12345B' }
+    codabar: { hint: 'Codabar starts and ends with A, B, C or D – e.g. A1234B.', sample: 'A12345B' }
   };
 
   function updateBarHint() {
@@ -1382,7 +1376,7 @@
 
   function renderBarcode() {
     if (!barSvg || typeof window.JsBarcode === 'undefined') {
-      setMsg(barMsg, 'Barcode library could not be loaded — check your connection.', 'is-error');
+      setMsg(barMsg, 'Barcode library could not be loaded – check your connection.', 'is-error');
       return;
     }
     var value = barData.value.trim();
@@ -1390,20 +1384,22 @@
       setMsg(barMsg, 'Enter a value to encode.', 'is-error');
       return;
     }
+    var moduleW = parseFloat(barWidth.value) || 2;
     var ok = true;
     try {
       window.JsBarcode(barSvg, value, {
         format: barFormat.value,
         lineColor: barFg.value,
         background: barBg.value,
-        width: parseFloat(barWidth.value) || 2,
+        width: moduleW,
         height: parseInt(barHeight.value, 10) || 100,
         displayValue: barText.checked,
         fontOptions: 'bold',
         font: 'JetBrains Mono, monospace',
-        fontSize: 16,
-        textMargin: 6,
-        margin: 12,
+        fontSize: 15,
+        textMargin: 8,
+        /* 10 modules of quiet zone on every side keeps the code scannable */
+        margin: Math.round(moduleW * 10),
         valid: function (isValid) { ok = isValid; }
       });
     } catch (e) {
@@ -1415,12 +1411,56 @@
       return;
     }
     barSvg.setAttribute('aria-label', barFormat.value + ' barcode for ' + value);
+    barSvg.setAttribute('shape-rendering', 'crispEdges');
+    var barLabel = barSvg.querySelector('text');
+    if (barLabel) {
+      barLabel.style.fontWeight = '600';
+      barLabel.style.letterSpacing = '1px';
+    }
+    var wide = fitBarcode();
     var holder = $('#bar-holder');
     holder.style.animation = 'none';
     void holder.offsetWidth;
     holder.style.animation = '';
-    setMsg(barMsg, 'Valid ' + barFormat.value + ' barcode.', 'is-ok');
+    setMsg(barMsg, barStatus(wide), 'is-ok');
   }
+
+  function barStatus(wide) {
+    return 'Valid ' + barFormat.value + ' barcode.' + (wide ? ' Scroll sideways to see the full bar.' : '');
+  }
+
+  /* Fit the barcode to the preview. Very long values keep a minimum size so
+     the bars stay readable, and the holder scrolls sideways instead of
+     squashing the whole code into a thin grey line. */
+  function fitBarcode() {
+    if (!barSvg || !barSvg.childNodes.length) return false;
+    var holder = $('#bar-holder');
+    if (!holder) return false;
+    var vb = barSvg.viewBox && barSvg.viewBox.baseVal;
+    var natW = (vb && vb.width) || parseFloat(barSvg.getAttribute('width')) || 0;
+    var natH = (vb && vb.height) || parseFloat(barSvg.getAttribute('height')) || 0;
+    if (!natW || !natH) return false;
+    var cs = window.getComputedStyle(holder);
+    var avail = holder.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
+      - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth);
+    if (avail <= 0) return false;
+    var scale = Math.min(1, avail / natW);
+    var wide = scale < 0.65;
+    if (wide) scale = 0.65;
+    barSvg.style.width = Math.round(natW * scale) + 'px';
+    barSvg.style.height = Math.round(natH * scale) + 'px';
+    return wide;
+  }
+
+  var barResizeTimer = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(barResizeTimer);
+    barResizeTimer = setTimeout(function () {
+      if (!barSvg || !barSvg.childNodes.length) return;
+      var wide = fitBarcode();
+      if (barMsg && barMsg.classList.contains('is-ok')) setMsg(barMsg, barStatus(wide), 'is-ok');
+    }, 150);
+  });
 
   [barData, barFg, barBg, barWidth, barHeight].forEach(function (el) {
     if (el) el.addEventListener('input', renderBarcode);
@@ -1447,6 +1487,8 @@
 
   function barcodeSvgString() {
     var clone = barSvg.cloneNode(true);
+    // Drop the preview-only sizing so exports keep the full barcode size.
+    clone.removeAttribute('style');
     clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
     return new XMLSerializer().serializeToString(clone);
   }
@@ -1592,7 +1634,7 @@
       var next = function () {
         if (index >= lines.length) {
           batchRun.disabled = false;
-          setMsg(batchMsg, 'Batch complete — ' + batchOutputs.length + ' of ' + lines.length + ' shortened.', 'is-ok');
+          setMsg(batchMsg, 'Batch complete – ' + batchOutputs.length + ' of ' + lines.length + ' shortened.', 'is-ok');
           return;
         }
         var line = lines[index++];
@@ -1813,7 +1855,7 @@
     batchZip.addEventListener('click', function () {
       if (!batchFiles.length) { setMsg(batchMsg, 'Run a batch first.', 'is-error'); return; }
       if (typeof window.JSZip === 'undefined') {
-        setMsg(batchMsg, 'ZIP library could not be loaded — download the files individually.', 'is-error');
+        setMsg(batchMsg, 'ZIP library could not be loaded – download the files individually.', 'is-error');
         return;
       }
       var original = batchZip.innerHTML;
@@ -1849,14 +1891,14 @@
      FAQ accordion
   --------------------------------------------------------- */
   var FAQ = [
-    ['Is LinkVerse free to use?', 'Yes — every tool on LinkVerse is free, with no sign-up required.'],
+    ['Is LinkVerse free to use?', 'Yes – every tool on LinkVerse is free, with no sign-up required.'],
     ['Do the short links expire?', 'Short links stay active as long as the underlying shortening service keeps them live.'],
     ['What\u2019s the difference between a QR code and a barcode?', 'QR codes hold more data and scan from any angle; barcodes are the familiar single-direction stripes used for retail and inventory scanning.'],
-    ['Can I customize the QR code with my own colors or logo?', 'Yes — set your own colors or a linear/radial gradient, choose a frame, pick an error-correction level, and drop a logo into the center. You can save the whole look as a preset or copy a shareable style link.'],
+    ['Can I customize the QR code with my own colors or logo?', 'Yes – set your own colors or a linear/radial gradient, choose a frame, pick an error-correction level, and drop a logo into the center. You can save the whole look as a preset or copy a shareable style link.'],
     ['Which barcode formats are supported?', 'Code128, EAN-13, EAN-8, UPC-A, Code39, ITF, and Codabar.'],
     ['Do I need an account?', 'No account or email is required for any tool.'],
-    ['Can I download what I generate?', 'Yes — export QR codes and barcodes as PNG or SVG (QR also supports PDF). Batch runs can be downloaded as a single ZIP archive, and your history exports as CSV or JSON.'],
-    ['Can I read an existing QR code?', 'Yes — upload a QR image in the QR tab and LinkVerse decodes it back to text in your browser. Nothing is uploaded anywhere.'],
+    ['Can I download what I generate?', 'Yes – export QR codes and barcodes as PNG or SVG (QR also supports PDF). Batch runs can be downloaded as a single ZIP archive, and your history exports as CSV or JSON.'],
+    ['Can I read an existing QR code?', 'Yes – upload a QR image in the QR tab and LinkVerse decodes it back to text in your browser. Nothing is uploaded anywhere.'],
     ['Does LinkVerse work offline?', 'After your first visit the page and its libraries are cached by a service worker, so the QR and barcode tools keep working offline. Link shortening still needs a connection.'],
     ['Is my data stored anywhere?', 'Your history is saved locally in your browser only; LinkVerse doesn\u2019t store it on a server.']
   ];
@@ -1941,7 +1983,7 @@
   });
 
   /* ---------------------------------------------------------
-     Service worker — offline support for the generators
+     Service worker – offline support for the generators
   --------------------------------------------------------- */
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
