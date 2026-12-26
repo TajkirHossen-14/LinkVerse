@@ -1,5 +1,5 @@
 /* ============================================================
-   LinkVerse — design system
+   LinkVerse – design system
    Display: Space Grotesk · Body: Inter · Data: JetBrains Mono
    ============================================================ 
 */
@@ -127,6 +127,19 @@ img { max-width: 100%; }
 }
 .icon-btn:hover { color: var(--signal); border-color: var(--signal); background: var(--signal-soft); text-decoration: none; transform: translateY(-1px); }
 
+/* Theme toggle: monochrome sun in light mode, crescent moon in dark */
+#theme-toggle { position: relative; }
+#theme-toggle .theme-icon {
+  width: 21px; height: 21px; display: block;
+  transition: transform .35s cubic-bezier(.4, 0, .2, 1), opacity .2s ease;
+}
+#theme-toggle .theme-icon-moon { display: none; }
+#theme-toggle.is-dark .theme-icon-sun { display: none; }
+#theme-toggle.is-dark .theme-icon-moon { display: block; }
+#theme-toggle:hover .theme-icon-sun { transform: rotate(35deg) scale(1.08); }
+#theme-toggle:hover .theme-icon-moon { transform: rotate(-14deg) scale(1.08); }
+#theme-toggle:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
 /* ---------------- Fields ---------------- */
 .field {
   width: 100%; font-family: var(--font-body); font-size: .95rem;
@@ -185,6 +198,8 @@ textarea.field { resize: vertical; line-height: 1.6; }
   color: var(--ink); font-weight: 500; font-size: .93rem;
   padding: 8px 12px; border-radius: var(--r-sm); position: relative;
 }
+.nav-links > a { display: inline-flex; align-items: center; gap: 10px; }
+.nav-links > a > i { display: none; }
 .nav-links > a:hover { text-decoration: none; color: var(--signal); background: var(--signal-soft); }
 .nav-mobile-actions { display: none; }
 
@@ -366,6 +381,7 @@ section { padding: 72px 0; }
 .panel-grid-short { grid-template-columns: 1fr 1fr; }
 
 .pane {
+  min-width: 0;
   background: var(--bg-elev); border: 1px solid var(--line);
   border-radius: var(--r-lg); padding: 24px; box-shadow: var(--shadow-sm);
 }
@@ -422,7 +438,7 @@ section { padding: 72px 0; }
 
 .preview-stage {
   display: flex; align-items: center; justify-content: center;
-  min-height: 300px; padding: 20px; overflow: auto;
+  min-width: 0; min-height: 300px; padding: 20px; overflow: auto;
   background:
     linear-gradient(45deg, var(--bg-sunken) 25%, transparent 25%) 0 0/18px 18px,
     linear-gradient(-45deg, var(--bg-sunken) 25%, transparent 25%) 0 9px/18px 18px,
@@ -433,7 +449,26 @@ section { padding: 72px 0; }
 }
 .qr-canvas-holder, .bar-holder { display: flex; align-items: center; justify-content: center; max-width: 100%; animation: popin .4s ease both; }
 .qr-canvas-holder canvas, .qr-canvas-holder svg { max-width: 100%; height: auto !important; display: block; border-radius: 6px; }
-.bar-holder svg { max-width: 100%; height: auto; display: block; }
+
+/* Barcode sits on a clean white label card. Long values stay readable and
+   scroll sideways instead of shrinking into a thin grey strip. */
+.bar-holder {
+  justify-content: flex-start;
+  width: 100%;
+  padding: clamp(10px, 3vw, 16px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(20, 22, 28, .06), 0 14px 30px rgba(20, 22, 28, .10);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(138, 143, 152, .5) transparent;
+}
+.bar-holder::-webkit-scrollbar { height: 8px; }
+.bar-holder::-webkit-scrollbar-track { background: transparent; }
+.bar-holder::-webkit-scrollbar-thumb { background: rgba(138, 143, 152, .45); border-radius: 999px; }
+.bar-holder svg { margin: auto; max-width: none; flex: 0 0 auto; display: block; }
 .export-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
 .export-row .btn { flex: 1; min-width: 96px; }
 
@@ -451,7 +486,7 @@ section { padding: 72px 0; }
 .decode-result .result-link { margin-bottom: 10px; }
 .decode-result .mono { font-size: .85rem; word-break: break-all; }
 
-/* Frame preview wrapper — mirrors the exported frame so what you see matches */
+/* Frame preview wrapper – mirrors the exported frame so what you see matches */
 .qr-framed { display: inline-block; background: #fff; }
 .qr-framed.frame-border { padding: 14px; border: 4px solid var(--frame-color, #3654FF); border-radius: 14px; }
 .qr-framed.frame-brackets {
@@ -500,23 +535,46 @@ section { padding: 72px 0; }
 .history-list { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
 .history-empty { color: var(--ink-muted); font-size: .86rem; }
 .history-item {
-  flex: 0 0 auto; max-width: 300px;
+  flex: 0 0 auto; max-width: 320px;
   display: flex; align-items: center; gap: 10px;
-  background: var(--bg-sunken); border: 1px solid var(--line);
-  border-radius: 999px; padding: 7px 8px 7px 14px;
-  transition: border-color .18s ease, transform .18s ease;
+  background: var(--bg-elev); border: 1px solid var(--line);
+  border-radius: var(--r-md); padding: 8px 8px 8px 10px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
 }
-.history-item:hover { border-color: var(--signal); transform: translateY(-1px); }
+.history-item:hover { border-color: var(--signal); transform: translateY(-2px); box-shadow: var(--shadow-md); }
 .history-item .hi-type {
-  font-size: .66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
-  color: var(--signal); flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; padding: 5px 9px; border-radius: 8px;
+  font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--signal); background: var(--signal-soft); flex: 0 0 auto;
 }
-.history-item .hi-type.bar { color: var(--amber); }
+.history-item .hi-type.bar {
+  color: #3D2600; background: linear-gradient(135deg, #FFC95C, #FF9E1B);
+  border: 1px solid rgba(255, 176, 32, .45);
+  box-shadow: 0 2px 6px rgba(255, 158, 27, .3);
+}
+[data-theme="dark"] .history-item .hi-type.bar { color: #2A1A00; }
+
+/* Barcode history cards: warm amber accent so they stand apart */
+.history-item.is-bar {
+  padding-left: 14px;
+  border-color: rgba(255, 176, 32, .38);
+  background: linear-gradient(135deg, rgba(255, 176, 32, .12), var(--bg-elev) 62%);
+  box-shadow: var(--shadow-sm), inset 3px 0 0 var(--amber);
+}
+.history-item.is-bar:hover {
+  border-color: var(--amber);
+  box-shadow: 0 10px 24px rgba(255, 158, 27, .22), inset 3px 0 0 var(--amber);
+}
+.history-item.is-bar button:hover { color: #9A6100; border-color: rgba(255, 176, 32, .55); background: rgba(255, 176, 32, .14); }
+[data-theme="dark"] .history-item.is-bar { background: linear-gradient(135deg, rgba(255, 176, 32, .16), var(--bg-elev) 62%); }
+[data-theme="dark"] .history-item.is-bar button:hover { color: var(--amber); }
 .history-item .hi-text {
   font-family: var(--font-mono); font-size: .78rem; color: var(--ink);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;
 }
-.history-item button { width: 30px; height: 30px; font-size: .8rem; border-radius: 50%; }
+.history-item button { width: 32px; height: 32px; font-size: .78rem; border-radius: 9px; flex: 0 0 auto; }
 
 .batch { margin-top: 20px; padding-top: 20px; border-top: 1px dashed var(--line-strong); animation: fadein .25s ease both; }
 .batch h4 { font-size: .95rem; margin-bottom: 6px; }
@@ -598,8 +656,11 @@ section { padding: 72px 0; }
 .footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .footer-col a { color: var(--ink); font-size: .92rem; }
 .footer-col a:hover { color: var(--signal); }
-.footer-brand .brand { margin-bottom: 10px; }
-.footer-tag { color: var(--ink-muted); font-size: .92rem; margin-bottom: 14px; }
+.footer-brand .brand { margin-bottom: 14px; }
+.footer-tag {
+  color: var(--ink-muted); font-size: 1.04rem; line-height: 1.7;
+  max-width: 46ch; margin-bottom: 18px;
+}
 .footer-bottom {
   position: relative; margin-top: 44px; padding: 20px 24px; border-top: 1px solid var(--line);
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
@@ -633,8 +694,8 @@ section { padding: 72px 0; }
 
 @media (max-width: 780px) {
   .nav-cta { display: none; }
-  /* Theme + GitHub move inside the menu; only the hamburger stays on the right */
-  .nav-actions > #gh-nav, .nav-actions > #theme-toggle { display: none; }
+  /* Theme toggle moves inside the menu; only the hamburger stays on the right */
+  .nav-actions > #theme-toggle { display: none; }
   .hamburger { display: inline-flex; }
   /* Menu stays in the DOM and animates open, so the tap feels smooth rather
      than snapping. Collapsed state is inert: no height, no focus, no taps. */
@@ -675,7 +736,20 @@ section { padding: 72px 0; }
   .nav-links.is-open > a:nth-of-type(4) { transition-delay: .18s; }
   .nav-links.is-open .nav-mobile-actions { transition-delay: .22s; }
 
-  .nav-links > a { padding: 12px 10px; font-size: 1rem; }
+  .nav-links > a {
+    padding: 10px 12px; font-size: 1rem; border-radius: var(--r-md);
+    gap: 12px; border: 1px solid transparent;
+    transition: opacity .26s ease, transform .26s ease, background-color .18s ease, border-color .18s ease, color .18s ease;
+  }
+  .nav-links > a > i {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; flex: 0 0 34px; border-radius: 10px;
+    background: var(--signal-soft); color: var(--signal); font-size: .92rem;
+    transition: background-color .18s ease, color .18s ease, transform .18s ease;
+  }
+  .nav-links > a:hover > i { transform: scale(1.06); }
+  .nav-links > a:nth-of-type(3):hover > i { background: rgba(255, 176, 32, .18); color: var(--amber); }
+  .nav-links > a:nth-of-type(4):hover > i { background: var(--signal-soft); color: var(--signal); }
 
   /* Hamburger glyph swap animates instead of jumping */
   .hamburger i { transition: transform .3s cubic-bezier(.4, 0, .2, 1); }
@@ -708,7 +782,7 @@ section { padding: 72px 0; }
   .batch-controls .control { min-width: 100%; }
   .batch-controls .btn { flex: 1; }
 
-  /* Logo reads a little small on a phone — bump the wordmark and mark */
+  /* Logo reads a little small on a phone – bump the wordmark and mark */
   .brand-word { font-size: 1.6rem; }
   .brand-mark { width: 36px; height: 36px; }
   .brand-mark svg { width: 36px; height: 36px; }
@@ -726,7 +800,7 @@ section { padding: 72px 0; }
   }
   .history-item {
     width: 100%; max-width: 100%; flex: 0 0 auto;
-    border-radius: var(--r-md); padding: 10px 10px 10px 14px;
+    border-radius: var(--r-md); padding: 10px;
     gap: 8px; box-sizing: border-box;
   }
   /* min-width:0 lets the ellipsis actually engage inside a flex row */
