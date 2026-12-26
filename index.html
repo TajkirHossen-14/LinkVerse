@@ -22,7 +22,7 @@
       var saved = localStorage.getItem('linkverse.theme');
       var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
-    } catch (e) { /* storage blocked — stay on light */ }
+    } catch (e) { /* storage blocked – stay on light */ }
   })();
 </script>
 </head>
@@ -63,10 +63,10 @@
     </a>
 
     <nav class="nav-links" id="nav-links" aria-label="Primary">
-      <a href="#workspace-section" data-tab-link="shortener">Shortener</a>
-      <a href="#workspace-section" data-tab-link="qr">QR Code</a>
-      <a href="#workspace-section" data-tab-link="barcode">Barcode</a>
-      <a href="#faq-section">FAQ</a>
+      <a href="#workspace-section" data-tab-link="shortener"><i class="fa-solid fa-scissors" aria-hidden="true"></i><span>Shortener</span></a>
+      <a href="#workspace-section" data-tab-link="qr"><i class="fa-solid fa-qrcode" aria-hidden="true"></i><span>QR Code</span></a>
+      <a href="#workspace-section" data-tab-link="barcode"><i class="fa-solid fa-barcode" aria-hidden="true"></i><span>Barcode</span></a>
+      <a href="#faq-section"><i class="fa-solid fa-circle-question" aria-hidden="true"></i><span>FAQ</span></a>
       <div class="nav-mobile-actions">
         <div class="nav-mobile-icons" id="nav-mobile-icons"></div>
         <a class="btn btn-primary btn-sm" href="#hero-input" data-focus-hero>Get Started</a>
@@ -74,11 +74,25 @@
     </nav>
 
     <div class="nav-actions" id="nav-actions">
-      <a class="icon-btn" id="gh-nav" href="https://github.com/TajkirHossen-14/LinkVerse" target="_blank" rel="noopener" aria-label="LinkVerse on GitHub">
-        <i class="fa-brands fa-github" aria-hidden="true"></i>
-      </a>
       <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
-        <i class="fa-solid fa-moon" aria-hidden="true" id="theme-icon"></i>
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1" fill="currentColor"/>
+          <g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none">
+            <path d="M12 4.7V2.3"/>
+            <path d="M12 19.3v2.4"/>
+            <path d="M4.7 12H2.3"/>
+            <path d="M19.3 12h2.4"/>
+          </g>
+          <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none">
+            <path d="M6.9 6.9L5.2 5.2"/>
+            <path d="M17.1 6.9l1.7-1.7"/>
+            <path d="M17.1 17.1l1.7 1.7"/>
+            <path d="M6.9 17.1l-1.7 1.7"/>
+          </g>
+        </svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20.1 14.7A8.6 8.6 0 0 1 9.3 3.9a8.6 8.6 0 1 0 10.8 10.8Z" fill="currentColor"/>
+        </svg>
       </button>
       <a class="btn btn-primary btn-sm nav-cta" href="#hero-input" data-focus-hero>Get Started</a>
       <button class="icon-btn hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
@@ -105,7 +119,7 @@
         </div>
         <button class="btn btn-primary btn-lg" type="submit" id="hero-submit">Shorten It <span aria-hidden="true">→</span></button>
       </form>
-      <p class="hero-note" id="hero-note" role="status" aria-live="polite">Nothing is stored on a server — your history lives in this browser only.</p>
+      <p class="hero-note" id="hero-note" role="status" aria-live="polite">Nothing is stored on a server – your history lives in this browser only.</p>
 
       <!-- Signature "Unfold" animation: one link, every shape -->
       <div class="unfold" id="unfold" aria-hidden="true">
@@ -189,11 +203,11 @@
             <div class="result-box" id="short-result" hidden>
               <p class="result-label">Short link <span class="badge" id="short-service">TinyURL</span></p>
               <div class="result-link">
-                <a class="mono" id="short-link" href="#" target="_blank" rel="noopener">—</a>
+                <a class="mono" id="short-link" href="#" target="_blank" rel="noopener">–</a>
                 <button class="icon-btn" type="button" id="short-copy" aria-label="Copy short link"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
               </div>
               <p class="result-label">Destination</p>
-              <p class="mono result-dest" id="short-dest">—</p>
+              <p class="mono result-dest" id="short-dest">–</p>
               <div class="quick-actions">
                 <button class="btn btn-ghost" type="button" id="short-to-qr"><i class="fa-solid fa-qrcode" aria-hidden="true"></i> Generate QR</button>
                 <button class="btn btn-ghost" type="button" id="short-to-bar"><i class="fa-solid fa-barcode" aria-hidden="true"></i> Generate Barcode</button>
@@ -285,10 +299,10 @@
               <div class="control">
                 <label for="qr-ecc">Error Correction</label>
                 <select class="field" id="qr-ecc">
-                  <option value="L">L — 7%</option>
-                  <option value="M">M — 15%</option>
-                  <option value="Q" selected>Q — 25%</option>
-                  <option value="H">H — 30% (Logo Safe)</option>
+                  <option value="L">L – 7%</option>
+                  <option value="M">M – 15%</option>
+                  <option value="Q" selected>Q – 25%</option>
+                  <option value="H">H – 30% (Logo Safe)</option>
                 </select>
               </div>
             </div>
@@ -344,7 +358,7 @@
               <div class="decode-result" id="qr-decode-result" hidden>
                 <p class="result-label">Decoded content</p>
                 <div class="result-link">
-                  <span class="mono" id="qr-decode-text">—</span>
+                  <span class="mono" id="qr-decode-text">–</span>
                   <button class="icon-btn" type="button" id="qr-decode-copy" aria-label="Copy decoded text"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
                 </div>
                 <button class="btn btn-ghost btn-sm btn-block" type="button" id="qr-decode-use">Use this as the QR content</button>
@@ -363,13 +377,13 @@
             <div class="control">
               <label for="bar-format">Format</label>
               <select class="field" id="bar-format">
-                <option value="CODE128" selected>Code128 — Any text</option>
-                <option value="CODE39">Code39 — A–Z, 0–9</option>
-                <option value="EAN13">EAN-13 — 12–13 digits</option>
-                <option value="EAN8">EAN-8 — 7–8 digits</option>
-                <option value="UPC">UPC-A — 11–12 digits</option>
-                <option value="ITF">ITF — Even digit count</option>
-                <option value="codabar">Codabar — A1234B</option>
+                <option value="CODE128" selected>Code128 – Any text</option>
+                <option value="CODE39">Code39 – A–Z, 0–9</option>
+                <option value="EAN13">EAN-13 – 12–13 digits</option>
+                <option value="EAN8">EAN-8 – 7–8 digits</option>
+                <option value="UPC">UPC-A – 11–12 digits</option>
+                <option value="ITF">ITF – Even digit count</option>
+                <option value="codabar">Codabar – A1234B</option>
               </select>
               <p class="hint" id="bar-hint">Code128 encodes any ASCII text, including full URLs.</p>
             </div>
@@ -437,7 +451,7 @@
           </div>
         </div>
         <ul class="history-list" id="history-list">
-          <li class="history-empty">Nothing yet — shorten a link or generate a code and it will show up here.</li>
+          <li class="history-empty">Nothing yet – shorten a link or generate a code and it will show up here.</li>
         </ul>
 
         <div class="batch" id="batch-panel" hidden>
@@ -486,7 +500,7 @@
         <li class="step">
           <span class="step-num mono">01</span>
           <h3>Paste your link</h3>
-          <p>Drop any URL into the field — long, messy, full of tracking parameters. It doesn't matter.</p>
+          <p>Drop any URL into the field – long, messy, full of tracking parameters. It doesn't matter.</p>
         </li>
         <li class="step">
           <span class="step-num mono">02</span>
@@ -528,7 +542,7 @@
         <article class="feature-card">
           <span class="feature-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
           <h3>History saved locally</h3>
-          <p>Your recent links and codes stay in <code class="mono">localStorage</code> — nothing leaves your browser.</p>
+          <p>Your recent links and codes stay in <code class="mono">localStorage</code> – nothing leaves your browser.</p>
         </article>
       </div>
     </div>
@@ -581,7 +595,7 @@
         </span>
         <span class="brand-word">Link<span class="brand-word-accent">Verse</span></span>
       </a>
-      <p class="footer-tag">One link, every shape.</p>
+      <p class="footer-tag">One link in. A short URL, a QR code, or a barcode out – right in your browser, no sign-up.</p>
       <a class="icon-btn" href="https://github.com/TajkirHossen-14/LinkVerse" target="_blank" rel="noopener" aria-label="LinkVerse on GitHub">
         <i class="fa-brands fa-github" aria-hidden="true"></i>
       </a>
@@ -604,7 +618,7 @@
     </nav>
   </div>
   <div class="container footer-bottom">
-    <p>© <span id="year">2026</span> LinkVerse · All Rights Reserved</p>
+    <p>© <span id="year">2026</span> LinkVerse</p>
     <p class="mono footer-mono">one link · every shape</p>
   </div>
 </footer>
