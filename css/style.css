@@ -127,17 +127,42 @@ img { max-width: 100%; }
 }
 .icon-btn:hover { color: var(--signal); border-color: var(--signal); background: var(--signal-soft); text-decoration: none; transform: translateY(-1px); }
 
-/* Theme toggle: monochrome sun in light mode, crescent moon in dark */
+/* Theme toggle: outline sun in light mode, crescent moon in dark.
+   Both glyphs share the button's centre and cross-rotate when the theme flips.
+   On mobile the same button becomes a full-width "Theme" row with a sliding
+   sun/moon pill switch (see Responsive). */
 #theme-toggle { position: relative; }
 #theme-toggle .theme-icon {
+  position: absolute; top: 50%; left: 50%;
   width: 21px; height: 21px; display: block;
-  transition: transform .35s cubic-bezier(.4, 0, .2, 1), opacity .2s ease;
+  margin: -10.5px 0 0 -10.5px;
+  transition: transform .42s cubic-bezier(.4, 0, .2, 1), opacity .22s ease;
 }
-#theme-toggle .theme-icon-moon { display: none; }
-#theme-toggle.is-dark .theme-icon-sun { display: none; }
-#theme-toggle.is-dark .theme-icon-moon { display: block; }
-#theme-toggle:hover .theme-icon-sun { transform: rotate(35deg) scale(1.08); }
-#theme-toggle:hover .theme-icon-moon { transform: rotate(-14deg) scale(1.08); }
+#theme-toggle .theme-label,
+#theme-toggle .theme-thumb { display: none; }
+/* Sun sits a touch smaller than the moon so the two read at the same optical weight */
+#theme-toggle .theme-icon-sun {
+  opacity: 1; transform: rotate(0deg) scale(1);
+  width: 19px; height: 19px; margin: -9.5px 0 0 -9.5px;
+}
+#theme-toggle .theme-icon-moon { opacity: 0; transform: rotate(-70deg) scale(.45); }
+[data-theme="dark"] #theme-toggle .theme-icon-sun { opacity: 0; transform: rotate(70deg) scale(.45); }
+[data-theme="dark"] #theme-toggle .theme-icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+/* Press: icon tucks in and rays flare, so a tap feels physical before the swap plays */
+#theme-toggle:active .theme-icon { transition-duration: .16s; }
+#theme-toggle:not(.is-dark):active .theme-icon-sun { transform: rotate(-18deg) scale(.86); }
+#theme-toggle.is-dark:active .theme-icon-moon { transform: rotate(10deg) scale(.86); }
+#theme-toggle:not(.is-dark):active .sun-rays { transform: scale(1.14); }
+/* Hover (pointer devices only): the sun turns while its rays bloom; the moon tilts */
+@media (hover: hover) {
+  #theme-toggle:not(.is-dark):hover .theme-icon-sun { transform: rotate(35deg) scale(1.08); }
+  #theme-toggle.is-dark:hover .theme-icon-moon { transform: rotate(-14deg) scale(1.08); }
+  #theme-toggle:not(.is-dark):hover .sun-rays { transform: scale(1.1); }
+}
+#theme-toggle .sun-rays {
+  transform-box: view-box; transform-origin: 12px 12px;
+  transition: transform .42s cubic-bezier(.4, 0, .2, 1);
+}
 #theme-toggle:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
 
 /* ---------------- Fields ---------------- */
@@ -754,13 +779,64 @@ section { padding: 72px 0; }
   /* Hamburger glyph swap animates instead of jumping */
   .hamburger i { transition: transform .3s cubic-bezier(.4, 0, .2, 1); }
   .hamburger[aria-expanded="true"] i { transform: rotate(90deg); }
+  /* Theme lives above the CTA as a full-width row: label left, pill switch right */
   .nav-mobile-actions {
-    display: flex; align-items: center; gap: 10px; margin-top: 12px;
-    padding-top: 14px; border-top: 1px solid var(--line);
+    display: flex; flex-direction: column; align-items: stretch; gap: 10px;
+    margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--line);
   }
-  .nav-mobile-icons { display: flex; gap: 8px; }
-  .nav-mobile-icons .icon-btn { width: 44px; height: 44px; }
-  .nav-mobile-actions .btn { flex: 1; }
+  .nav-mobile-icons { display: block; }
+  /* Two IDs so these win over the desktop glyph spin/hover rules above */
+  #nav-mobile-icons #theme-toggle {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; height: 52px; padding: 0 12px 0 16px;
+    border: 1px solid transparent; border-radius: var(--r-md);
+    background: var(--bg-sunken);
+    font-family: var(--font-body); font-size: 1rem; font-weight: 500;
+    text-align: left;
+  }
+  #nav-mobile-icons #theme-toggle .theme-label { display: inline; }
+  #nav-mobile-icons #theme-toggle:hover {
+    color: var(--ink); border-color: transparent; background: var(--bg-sunken); transform: none;
+  }
+  #nav-mobile-icons #theme-toggle:active {
+    background: var(--signal-soft); border-color: var(--signal); transform: scale(.985);
+  }
+
+  /* Pill switch: sliding thumb with sun on the left and moon on the right, both visible */
+  #nav-mobile-icons #theme-toggle .theme-switch {
+    position: relative; flex: 0 0 auto;
+    width: 76px; height: 38px; border-radius: 999px;
+    background: rgba(138, 143, 152, .26);
+    transition: background-color .3s ease;
+  }
+  #nav-mobile-icons #theme-toggle .theme-thumb {
+    display: block; position: absolute; top: 4px; left: 6px;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(20, 22, 28, .16), 0 3px 8px rgba(20, 22, 28, .12);
+    transition: transform .42s cubic-bezier(.34, 1.25, .64, 1),
+                background-color .3s ease, box-shadow .3s ease, scale .16s ease;
+  }
+  #nav-mobile-icons #theme-toggle .theme-icon {
+    position: absolute; top: 10px; width: 18px; height: 18px; margin: 0;
+    transform: none;
+    transition: color .28s ease, opacity .28s ease,
+                scale .38s cubic-bezier(.34, 1.25, .64, 1),
+                rotate .38s cubic-bezier(.34, 1.25, .64, 1);
+  }
+  #nav-mobile-icons #theme-toggle .sun-rays { transform: none; }
+  #nav-mobile-icons #theme-toggle .theme-icon-sun { left: 12px; color: var(--ink); opacity: 1; scale: 1; rotate: 0deg; }
+  #nav-mobile-icons #theme-toggle .theme-icon-moon { left: 46px; color: var(--slate); opacity: .6; scale: .8; rotate: 24deg; }
+  [data-theme="dark"] #nav-mobile-icons #theme-toggle .theme-icon-sun { color: var(--slate); opacity: .6; scale: .8; rotate: -24deg; }
+  [data-theme="dark"] #nav-mobile-icons #theme-toggle .theme-icon-moon { color: var(--ink); opacity: 1; scale: 1; rotate: 0deg; }
+  [data-theme="dark"] #nav-mobile-icons #theme-toggle .theme-switch { background: rgba(138, 143, 152, .16); }
+  [data-theme="dark"] #nav-mobile-icons #theme-toggle .theme-thumb {
+    transform: translateX(34px);
+    background: #3A4152;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 3px 8px rgba(0, 0, 0, .35);
+  }
+  #nav-mobile-icons #theme-toggle:active .theme-thumb { scale: .88; }
+  .nav-mobile-actions .btn { flex: 0 0 auto; width: 100%; }
 
   section { padding: 56px 0; }
   .hero { padding: 48px 0 52px; }
