@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LinkVerse – Turn any link into every shape it needs to be</title>
+<title>LinkVerse – Turn Any Link into Every Shape It Needs to Be</title>
 <meta name="description" content="LinkVerse is a free, no-sign-up tool that shortens any link and instantly turns it into a customizable QR code or barcode. Export PNG, SVG and PDF. History stays in your browser.">
 <meta name="theme-color" content="#3654FF">
 
@@ -16,7 +16,6 @@
 <link rel="apple-touch-icon" href="Assets/Favicon/favicon.svg">
 
 <script>
-  // Theme must be applied before first paint to avoid a flash of the wrong mode.
   (function () {
     try {
       var saved = localStorage.getItem('linkverse.theme');
@@ -75,24 +74,26 @@
 
     <div class="nav-actions" id="nav-actions">
       <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
-        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="4.1" fill="currentColor"/>
-          <g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none">
-            <path d="M12 4.7V2.3"/>
-            <path d="M12 19.3v2.4"/>
-            <path d="M4.7 12H2.3"/>
-            <path d="M19.3 12h2.4"/>
-          </g>
-          <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none">
-            <path d="M6.9 6.9L5.2 5.2"/>
-            <path d="M17.1 6.9l1.7-1.7"/>
-            <path d="M17.1 17.1l1.7 1.7"/>
-            <path d="M6.9 17.1l-1.7 1.7"/>
-          </g>
-        </svg>
-        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M20.1 14.7A8.6 8.6 0 0 1 9.3 3.9a8.6 8.6 0 1 0 10.8 10.8Z" fill="currentColor"/>
-        </svg>
+        <span class="theme-label" aria-hidden="true">Theme</span>
+        <span class="theme-switch" aria-hidden="true">
+          <span class="theme-thumb"></span>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+            <g class="sun-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none">
+              <path d="M12 3.8V1.4"/>
+              <path d="M12 20.2v2.4"/>
+              <path d="M3.8 12H1.4"/>
+              <path d="M20.2 12h2.4"/>
+              <path d="M6.2 6.2 4.5 4.5"/>
+              <path d="M17.8 6.2l1.7-1.7"/>
+              <path d="M17.8 17.8l1.7 1.7"/>
+              <path d="M6.2 17.8l-1.7 1.7"/>
+            </g>
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20.1 14.7A8.6 8.6 0 0 1 9.3 3.9a8.6 8.6 0 1 0 10.8 10.8Z" fill="currentColor"/>
+          </svg>
+        </span>
       </button>
       <a class="btn btn-primary btn-sm nav-cta" href="#hero-input" data-focus-hero>Get Started</a>
       <button class="icon-btn hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
